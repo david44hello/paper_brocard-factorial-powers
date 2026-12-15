@@ -1,0 +1,11 @@
+Preprint manuscript (paper/paper_167_v1.11.pdf, paper/paper_167_v1.11.tex):
+All rights reserved.
+Copyright (c) 2026 Dave Goel.
+No permission is granted to redistribute, modify, or create derivative works
+without prior written permission of the author, except as permitted by the
+hosting platform's public preprint terms.
+
+Lean 4 formalization, Lake Comparator files, notes, and C verifier
+(lean/, comparator/, notes/, checks/):
+Copyright (C) Dave Goel 2026–now.
+Licensed under the Apache License, Version 2.0. See lean/LICENSE for the full text.
