@@ -1,0 +1,214 @@
+version: v0.4
+project:
+  name: Brocard's problem, generalized factorial powers n! +/- 1 = m^k, quantitative simple prime factors of n! +/- 1 and a^n +/- 1, and power-scale gaps around factorials
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the BrocardFactorial proof library (25 pure-Mathlib modules). Lean proves
+    four mathematical pillars of Brocard's (1876) Problem Solved: Only Three
+    Solutions Exist (v1.11, Concept DOI 10.5281/zenodo.25238880):
+    (1) unconditional spectral constants Q* = 1 - sqrt(5/8) > 40/191 and
+    Q_3 = (4 sqrt(8/9) - 2)/7, telescoping Legendre bound
+    T(n) <= (11/12) theta(n) - (1/12) sum_{r=2}^{12} theta(n/r) (Theorem 1.3(1)),
+    n(log n - 1) < log(n!), wild valuations, 2-adic odd-prime exponent bound
+    ell <= 43 (8 <= n < 10^5), exact kernel classification of 1 <= n <= 34
+    across all 20 shifts 1 <= |A| <= 10 (17 triples) and all n! +/- 1 = m^k
+    (m, k >= 2) (Proposition 4.1(1)), modular square and Fermat odd-power
+    witness soundness with quadratic-residue cardinality (p + 1)/2, injectivity
+    of the 24 Galois-orbit split ratios, exact Hermitian identity frame
+    H_fr = I_2 (Proposition 2.2), local jet-defect vanishing (Lemma 2.3), and
+    stability margins rho > R*/2 and R_3/2 (Lemma A.1);
+    (2) in-Lean derivation of all three specialized twelfth-root cover spectral
+    inequalities (Proposition 2.4 Eq. (2.12), non-strict Proposition 3.1
+    Eq. (A.10), and combined Proposition 3.2 Eqs. (B.5)+(B.7)) from the generic
+    external quadratic spectral height corollary emwExternalInput ([OAI26emw],
+    with zero factorial or degree-12 cover assumptions in the external premise);
+    (3) sweep-free analytic theorems given only explicit Chebyshev bounds
+    ([BKLNW21]) and emwExternalInput: T(n) < 0.7416 n (n >= 6.1e7), explicit
+    one-sign lower bounds on log P(n! +/- 1) for n >= 100 and positivity for
+    n >= 9.3e7, powerful cutoff n < 9.3e7 and 3-full cutoff n < 10^5
+    (Theorem 1.3(2)-(3), Proposition 3.1), universal gap inequality (1.11)/(3.3)
+    for X >= 2 with log X >= 600 (Theorem 1.4(1), Proposition 3.2), full
+    power-scale gap chain (n!)^{1/10000} < (n!)^{Q*-1/6} exp(-T(n)-20) <= |M - n!|
+    for n >= 10^8 and uniform logarithmic cutoff n < max(10^8, 1000 log |A|)
+    (Theorem 1.4(2)), and Erdos #936 bound
+    0 < (49/240) n log a - 191/2 <= log P(a^n +/- 1) for a >= 2, n >= 1000
+    (Theorem 1.4(3), Corollary 3.3); and
+    (4) end-to-end resolution adding the external finite modular prime-witness
+    existence hypothesis on 35 <= n <= 10^8 (all 20 shifts 1 <= |A| <= 10) and
+    35 <= n <= 10^5 (16 odd primes 3 <= ell <= 59, checked separately by the
+    deterministic C verifier in the public preprint release): Theorem 1.1
+    (Brocard's problem n! + 1 = m^2 iff (n, m) in {(4,5), (5,11), (7,71)}),
+    Theorem 1.2 (n! + 1 = m^k iff (n, m, k) in {(4,5,2), (5,11,2), (7,71,2)}
+    and n! - 1 != m^k for m, k >= 2), and Theorem 1.4(4) (exact 17 triples for
+    all 20 shifts 1 <= |A| <= 10).
+    Explicit external premises remain outside Lean: [BKLNW21] Chebyshev bounds,
+    the generic [OAI26emw] spectral corollary and its three-item translation
+    boundary (unramified compositum, ramified Witt/canonical lifts, and global
+    flag/frame realizations), the separate deterministic C modular sweeps on
+    [35, 10^8] and [35, 10^5], and the informal asymptotic o(1) prose remark in
+    Theorem 1.4(2).
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT]
+  msc2020: [11D61, 11D41, 11N25, 11J86]
+sources:
+- title: "Brocard's (1876) Problem Solved: Only Three Solutions Exist"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25238880
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25238880
+  relationship: formalizes
+  note: >-
+    Public v1.11 preprint (main commit 646778369c2e33caba3d2d46bd16cac010273f0d;
+    Hexagon https://hexagonmath.org/2612.02373), Theorems 1.1-1.4, Propositions
+    2.2, 2.4, 3.1, 3.2, 4.1, Corollary 3.3, and Lemmas 2.1, 2.3, 2.5, A.1, A.2.
+- title: "Sharper bounds for the Chebyshev function θ(x)"
+  authors: [Samuel Broadbent, Habiba Kadiri, Allysa Lumley, Nathan Ng, Kirsten Wilk]
+  id: 10.1090/mcom/3643
+  type: paper
+  location: https://doi.org/10.1090/mcom/3643
+  relationship: background
+  note: Explicit Chebyshev function bounds (Corollary 2.1 and Table 15) used as the bklnwBounds premise.
+- title: "On the Brocard–Ramanujan Diophantine Equation n! + 1 = m2"
+  authors: [Bruce C. Berndt, William F. Galway]
+  id: 10.1023/a:1009873805276
+  type: paper
+  location: https://doi.org/10.1023/a:1009873805276
+  relationship: background
+  note: Earlier computational verification of Brocard's equation through n <= 10^9.
+- title: "The Diophantine Equation n! + 1 = m^2"
+  authors: [Marius Overholt]
+  id: 10.1112/blms/25.2.104
+  type: paper
+  location: https://doi.org/10.1112/blms/25.2.104
+  relationship: background
+  note: Conditional finiteness of Brocard's problem under a weak form of Szpiro's conjecture.
+- title: "The next to last case of a factorial diophantine equation"
+  authors: [Richard M. Pollack, Harold N. Shapiro]
+  id: 10.1002/cpa.3160260303
+  type: paper
+  location: https://doi.org/10.1002/cpa.3160260303
+  relationship: background
+  note: Earlier resolution of the fourth-power factorial equation n! + 1 = m^4.
+- title: "Unsolved Problems in Number Theory"
+  authors: [Richard K. Guy]
+  id: 10.1007/978-0-387-26677-0
+  type: paper
+  location: https://doi.org/10.1007/978-0-387-26677-0
+  relationship: background
+  note: "Reference compendium listing Brocard's problem (Problem D25) and Erdos Problem #936 (Problem B16)."
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Brocard's problem, generalized factorial powers n! +/- 1 = m^k, quantitative simple prime factors of n! +/- 1 and a^n +/- 1, and power-scale gaps around factorials
+  abstract: >-
+    Lean proves four pillars of Brocard's (1876) Problem Solved: Only Three
+    Solutions Exist with zero custom definitions and zero custom axioms:
+    unconditional spectral constants, telescoping Legendre bounds, Galois
+    identity frame H_fr = I_2, local jet defects, modular witness soundness, and
+    kernel-checked classification of 1 <= n <= 34; in-Lean derivation of the
+    specialized twelfth-root cover spectral bounds from the generic external
+    quadratic spectral height corollary emwExternalInput; sweep-free analytic
+    cutoffs (n < 9.3e7 powerful, n < 10^5 3-full), universal gap inequality,
+    power-scale gap (n!)^{1/10000} < |M - n!|, uniform logarithmic cutoff, and
+    Erdos #936 bound for a^n +/- 1 given [BKLNW21] and emwExternalInput; and
+    end-to-end resolution of Brocard's problem, n! +/- 1 = m^k (m, k >= 2), and
+    all 20 shifted-square equations 1 <= |A| <= 10 given the separate finite
+    modular prime-witness sweep on [35, 10^8] and [35, 10^5].
+status:
+  completeness: partial
+  scope: >-
+    BrocardFactorialTarget.brocard_problem_and_factorial_powers_theorems alone
+    is compared. Zero custom definitions, zero custom interface structures, and
+    zero custom axioms appear in RegistryChallenge, which imports only targeted
+    Mathlib modules and contains one intentional comparison placeholder.
+    RegistrySolution imports Mathlib together with the BrocardFactorial library
+    (25 pure-Mathlib modules), with zero open proofs and zero custom axioms.
+    Three explicit hypotheses appear inline in the compared statement:
+    bklnwBounds ([BKLNW21]), emwExternalInput (generic [OAI26emw] spectral
+    corollary with zero factorial or degree-12 cover assumptions), and (for
+    Pillar 4 only) finiteSweepWitnesses on [35, 10^8] and [35, 10^5].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini and OpenAI Codex authored,
+      proved, and packaged the standalone BrocardFactorialTarget formalization
+      and its BrocardFactorial proof modules. Separate Google Gemini and OpenAI
+      Codex sessions independently reviewed the statement, scope, and package
+      and verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared statement matches Theorems 1.1, 1.2 (m >= 2), 1.3(1)-(3), and
+    1.4(1)-(4), Propositions 2.2, 2.4, 3.1, 3.2, and 4.1, Corollary 3.3, and
+    Lemmas 2.1, 2.3, 2.5, A.1, and A.2 of public v1.11 verbatim with zero custom
+    definitions. Three external inputs are stated as explicit inline hypotheses
+    rather than proved inside Lean: explicit Chebyshev bounds ([BKLNW21]), the
+    generic quadratic spectral height corollary ([OAI26emw] and its three-item
+    translation boundary covering unramified compositum existence, ramified
+    Witt/canonical lifts, and global flag/frame realizations), and (in Pillar 4
+    only) modular prime-witness existence on 35 <= n <= 10^8 and 35 <= n <= 10^5
+    (checked separately by the deterministic C verifier on main). The informal
+    asymptotic o(1) prose remark in Theorem 1.4(2) and the m in {0, 1} addendum
+    of Theorem 1.2 remain outside the compared theorem.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all four pillars of
+    BrocardFactorialTarget.brocard_problem_and_factorial_powers_theorems,
+    audited the pure-Mathlib inline unpacking of emwExternalInput, and verified
+    exact scope and printed numbering against public v1.11.
+alignment:
+  namespace: BrocardFactorialTarget
+  statements:
+  - source: >-
+      (1) Unconditional spectral constants Q*, Q_3, telescoping Legendre bound
+      (Theorem 1.3(1)), factorial log bound, 2-adic odd-prime exponent bound
+      ell <= 43, kernel classification of 1 <= n <= 34 across all 20 shifts and
+      n! +/- 1 = m^k (Proposition 4.1(1)), modular witness soundness and QR
+      cardinality (p + 1)/2, 24 Galois-orbit split ratios and Hermitian identity
+      frame H_fr = I_2 (Proposition 2.2), local jet defects (Lemma 2.3), and
+      stability margins (Lemma A.1). (2) In-Lean derivation of specialized
+      SpectralCoverBounds (Propositions 2.4, 3.1, 3.2) from generic external
+      emwExternalInput. (3) Sweep-free analytic cutoffs (n < 9.3e7 powerful,
+      n < 10^5 3-full, Theorem 1.3(2)-(3), Proposition 3.1), universal gap
+      inequality (Theorem 1.4(1), Proposition 3.2), full power-scale gap chain
+      and uniform logarithmic cutoff (Theorem 1.4(2)), and Erdos #936 bound for
+      a^n +/- 1 (Theorem 1.4(3), Corollary 3.3) given [BKLNW21] and
+      emwExternalInput. (4) End-to-end resolution of Brocard's problem
+      (Theorem 1.1), generalized factorial powers n! +/- 1 = m^k (Theorem 1.2,
+      m >= 2), and all 20 shifted-square equations (Theorem 1.4(4)) given
+      [BKLNW21], emwExternalInput, and finiteSweepWitnesses on [35, 10^8] and
+      [35, 10^5].
+    lean: BrocardFactorialTarget.brocard_problem_and_factorial_powers_theorems
+    module: RegistryChallenge
+    status: proved

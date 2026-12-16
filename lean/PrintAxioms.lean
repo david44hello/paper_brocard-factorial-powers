@@ -1,17 +1,10 @@
-/-
-Copyright 2026 Dave Goel.
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-    http://www.apache.org/licenses/LICENSE-2.0
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--/
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
 module
 
 public import BrocardFactorial
+public import RegistrySolution
 
+#print axioms BrocardFactorialTarget.brocard_problem_and_factorial_powers_theorems
 #print axioms BrocardFactorial.target1_spectral_constants_and_simple_primes
 #print axioms BrocardFactorial.target2_telescoping_legendre_and_factorial_log
 #print axioms BrocardFactorial.target3_higher_power_two_adic_and_small_n_exact

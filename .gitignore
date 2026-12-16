@@ -1,7 +1,4 @@
-.lake/
+**/.lake/
+**/versions/
 __pycache__/
-*.olean
-*.ilean
-*.trace
-*.log
-.DS_Store
+out/
