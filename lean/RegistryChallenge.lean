@@ -26,17 +26,23 @@ theorems and analytic reductions of *Brocard's (1876) Problem Solved: Only Three
    exponent bound `ℓ ≤ 43`, mod-24/mod-5 filter, and exact kernel classification of `1 ≤ n ≤ 34`
    across all 20 shifts `1 ≤ |A| ≤ 10` (`17` triples) and all `n! ± 1 = m^k` (`m, k ≥ 2`);
    modular witness soundness and exact QR cardinality `(p + 1) / 2`; 24 distinct Galois-orbit split
-   ratios, Hermitian identity frame `H_fr = I₂`, scalar split height, local jet defects, and
-   stability margins `ρ > R*/2, R₃/2`.
+   ratios, Hermitian identity frame `H_fr = I₂`, local jet defects, and stability margins
+   `ρ > R*/2, R₃/2`. (The scalar split-height prime-valuation identity of Prop. 2.2(1) Eq. (2.8)
+   is proved as part of the supporting development in `BrocardFactorial.GaloisFrame` rather than
+   stated as a conjunct in the compared theorem below.)
 2. **In-Lean Derivation of Specialized `SpectralCoverBounds` (Props. 2.4, 3.1, 3.2):** Derives all
    three specialized twelfth-root cover inequalities (Eq. (2.12), non-strict Eq. (A.10), combined
-   Eqs. (B.5)+(B.7)) from the generic external `[OAI26emw]` spectral corollary `emwExternalInput`.
+   Eqs. (B.5)+(B.7)) from the external `[OAI26emw]` spectral corollary `emwExternalInput` (which
+   requires a primitive twelfth root of unity in `E` and `p`-adic twelfth-root local conditions,
+   while remaining independent of the factorial construction).
 3. **Sweep-Free Analytic Theorems (Thms. 1.3(2)–(3), 1.4(1)–(3), Props. 3.1–3.2, Cor. 3.3):** Given
    only explicit Chebyshev bounds (`[BKLNW21]`) and `emwExternalInput` (zero finite sweep):
    explicit one-sign lower bound on `log P(n! ± 1)` (`n ≥ 100`), cutoffs `n < 9.3 × 10^7` (powerful)
    and `n < 10^5` (3-full), universal gap inequality (1.11)/(3.3), full power-scale gap chain
-   `(n!)^{1/10000} < (n!)^{Q*-1/6} exp(-T(n)-20) ≤ |M - n!|` (`n ≥ 10^8`), uniform logarithmic
-   cutoff `n < max(10^8, 1000 log |A|)`, and Erdős #936 bound `log P(a^n ± 1) ≥ (49/240) n log a - 191/2 > 0`.
+   `(n!)^{1/10000} < (n!)^{Q*-1/6} exp(-T(n)-20) ≤ |M - n!|` for `n ≥ 10^8` and positive powerful
+   integers `M`, uniform logarithmic cutoff `n < max(10^8, 1000 log |A|)` for nonzero `A` with
+   `|n! + A|` powerful or `n! + A = m^k` (`m` natural, `k ≥ 2`), and Erdős #936 bound
+   `log P(a^n ± 1) ≥ (49/240) n log a - 191/2 > 0`.
 4. **End-to-End Resolution (Thms. 1.1, 1.2, 1.4(4), Prop. 4.1):** Adding the external finite modular
    witnesses on `35 ≤ n ≤ 10^8` (squares, 20 shifts) and `35 ≤ n ≤ 10^5` (odd prime powers
    `3 ≤ ℓ ≤ 59`) yields the complete classification of Brocard's problem `n! + 1 = m²`, generalized
