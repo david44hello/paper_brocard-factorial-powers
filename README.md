@@ -83,3 +83,15 @@ gcc -O3 checks/brocard_cert_167.c -o brocard_cert_167 && ./brocard_cert_167
 
 - **Preprint manuscript (`paper/brocard_problem_solved_v4.pdf`, `paper/brocard_problem_solved_v4.tex`):** All rights reserved. Copyright (c) 2026 Dave Goel.
 - **Lean 4 formalization, Comparator files, notes, and C verifier (`lean/`, `comparator/`, `notes/`, `checks/`):** Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0. See [lean/LICENSE](lean/LICENSE).
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v4`** — [`timestamps/v4/TIMESTAMP_PROOF.md`](timestamps/v4/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4/SHA256SUMS.txt`](timestamps/v4/SHA256SUMS.txt) (40 files: PDF, source archive, lean/, comparator/, supplemental files) | RFC 3161 (DigiCert): `2026-12-20 15:48:55 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 15:48 UTC`)
+
+Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->
