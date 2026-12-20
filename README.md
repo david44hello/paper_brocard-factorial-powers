@@ -1,16 +1,19 @@
 # Brocard's (1876) Problem Solved: Only Three Solutions Exist
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**First version:** December 15, 2026
+**Version:** `v3` (First version: December 15, 2026 UTC; This version: December 19, 2026 UTC)  
+**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25434338](https://doi.org/10.5281/zenodo.25434338) · [Zenodo (`v1`): 10.5281/zenodo.25238881](https://doi.org/10.5281/zenodo.25238881) · [Zenodo (latest version): 10.5281/zenodo.25238880](https://doi.org/10.5281/zenodo.25238880) · [Hexagon: 2612.02373](https://hexagonmath.org/2612.02373)  
+**Palomar Registry (v1):** [PALOMAR-2026-12-19-000329](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000329&version=1)  
+**Lean 4 formalization:** https://github.com/david44hello/paper_brocard-factorial-powers/tree/v1.11/lean
 
 ## Abstract
 
-We solve Brocard's 1876 problem, posed independently by Ramanujan in 1913: the only pairs of positive integers $`(n, m)`$ satisfying $`n! + 1 = m^2`$ are $`(4, 5)`$, $`(5, 11)`$, and $`(7, 71)`$. Earlier searches checked $`n \le 10^9`$. Using a twelfth-root construction over $`\mathbb{Q}(\sqrt{3})`$ isolating one sign in the quadratic spectral height method, we bound the product of prime factors of multiplicity one in $`n! \pm 1`$. This forces $`n < 9.3 \times 10^7`$ whenever $`n! \pm 1`$ is powerful (every prime factor divides it at least twice), overlapping the verified range, confirmed independently to $`10^8`$. When every prime factor has multiplicity at least three, we obtain $`n < 10^5`$, classifying $`n! \pm 1 = m^k`$ ($`k \ge 2`$). The method gives explicit cutoffs for Erdős's 1976 problem on powerful values of $`2^n \pm 1`$ and $`n! \pm 1`$, proves $`|M - n!| > (n!)^{1/10000}`$ for powerful $`M \ge 1`$ and $`n \ge 10^8`$, and classifies $`n! + A = m^2`$ for all twenty nonzero integers $`1 \le |A| \le 10`$. These results are verified in Lean.
+We solve Brocard's 1876 problem, posed independently by Ramanujan in 1913: the only pairs of positive integers $`(n, m)`$ satisfying $`n! + 1 = m^2`$ are $`(4, 5)`$, $`(5, 11)`$, and $`(7, 71)`$. Earlier searches checked $`n \le 10^9`$. Using a twelfth-root construction over $`\mathbb{Q}(\sqrt{3})`$ isolating one sign in the quadratic spectral height method, we bound the product of prime factors of multiplicity one in $`n! \pm 1`$. This forces $`n < 9.3 \times 10^7`$ whenever $`n! \pm 1`$ is powerful (every prime factor divides it at least twice), overlapping the verified range, confirmed independently to $`10^8`$. When every prime factor has multiplicity at least three, we obtain $`n < 10^5`$, classifying $`n! \pm 1 = m^k`$ ($`k \ge 2`$). The method gives explicit cutoffs for Erdős's 1976 problem on powerful values of $`2^n \pm 1`$ and $`n! \pm 1`$, proves $`|M - n!| > (n!)^{1/10000}`$ for powerful $`M \ge 1`$ and $`n \ge 10^8`$, and classifies $`n! + A = m^2`$ for all twenty nonzero integers $`1 \le |A| \le 10`$. To the extent permitted by Mathlib, the main results are verified in Lean.
 
 ## Preprint & Verification Files
 
-- `paper/paper_167_v1.11.pdf` — Preprint manuscript (v1, 19 pages).
-- `paper/paper_167_v1.11.tex` — Complete standalone LaTeX source.
+- `paper/brocard_problem_solved_v3.pdf` — Preprint manuscript (`v3`, 20 pages; MD5 `541374047f88659ba4e698f5693a9bb5`). The initial `v1` release remains preserved at tag [`v1.11`](https://github.com/david44hello/paper_brocard-factorial-powers/tree/v1.11).
+- `paper/brocard_problem_solved_v3.tex` — Complete standalone LaTeX source for `v3` (MD5 `6f85fc089ed840454fc45e26db98afdf`).
 - `checks/brocard_cert_167.c` — Deterministic zero-float C modular prime-witness verifier (Section 4, Proposition 4.1(2)–(3), Appendix C Table 2).
 - `checks/brocard_cert_167_output.txt` — Recorded verification transcript (`35 ≤ n ≤ 10^8` for all twenty shifts `1 ≤ |A| ≤ 10`, and `35 ≤ n ≤ 10^5` for `16` odd primes `3 ≤ ℓ ≤ 59`).
 - `lean/`, `comparator/`, `notes/` — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`, `module` mode) formalization and Lake Comparator challenge (`12` statement-locked headline targets + `3` consistency witnesses).
@@ -78,5 +81,5 @@ gcc -O3 checks/brocard_cert_167.c -o brocard_cert_167 && ./brocard_cert_167
 
 ## Rights and Licensing
 
-- **Preprint manuscript (`paper/paper_167_v1.11.pdf`, `paper/paper_167_v1.11.tex`):** All rights reserved. Copyright (c) 2026 Dave Goel.
+- **Preprint manuscript (`paper/brocard_problem_solved_v3.pdf`, `paper/brocard_problem_solved_v3.tex`):** All rights reserved. Copyright (c) 2026 Dave Goel.
 - **Lean 4 formalization, Comparator files, notes, and C verifier (`lean/`, `comparator/`, `notes/`, `checks/`):** Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0. See [lean/LICENSE](lean/LICENSE).

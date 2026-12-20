@@ -9,6 +9,9 @@
 \usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,patterns}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
 \hypersetup{
   pdftitle={Brocard's (1876) Problem Solved: Only Three Solutions Exist},
   pdfauthor={Dave Goel}
@@ -38,19 +41,30 @@
 
 \title[Brocard's (1876) Problem Solved]{Brocard's (1876) Problem Solved:\\ Only Three Solutions Exist}
 \author{Dave Goel}
-\dedicatory{\normalfont\footnotesize First version: December 15, 2026. This version: December 15, 2026.}
 \subjclass[2020]{Primary 11D61; Secondary 11D41, 11N25, 11J86}
 \keywords{Brocard's problem, Brown numbers, powerful numbers, Erd\H{o}s Problem \#936, factorial Diophantine equations}
 
 \begin{document}
 
-\begin{abstract}
-We solve Brocard's 1876 problem, posed independently by Ramanujan in 1913: the only pairs of positive integers $(n, m)$ satisfying $n! + 1 = m^2$ are $(4,5)$, $(5,11)$, and $(7,71)$. Earlier searches checked $n \le 10^9$. Using a twelfth-root construction over $\mathbb{Q}(\sqrt{3})$ isolating one sign in the quadratic spectral height method, we bound the product of prime factors of multiplicity one in $n! \pm 1$. This forces $n < 9.3 \times 10^7$ whenever $n! \pm 1$ is powerful (every prime factor divides it at least twice), overlapping the verified range, confirmed independently to $10^8$. When every prime factor has multiplicity at least three, we obtain $n < 10^5$, classifying $n! \pm 1 = m^k$ ($k \ge 2$). The method gives explicit cutoffs for Erd\H{o}s's 1976 problem on powerful values of $2^n \pm 1$ and $n! \pm 1$, proves $|M - n!| > (n!)^{1/10000}$ for powerful $M \ge 1$ and $n \ge 10^8$, and classifies $n! + A = m^2$ for all twenty nonzero integers $1 \le |A| \le 10$. These results are verified in Lean.\footnotemark
-\end{abstract}
-
 \maketitle
-\setcounter{footnote}{1}
-\footnotetext{Lean~4 verifies the main analytic reductions---reducing Theorems~\ref{thm:brocard}, \ref{thm:genpow} ($m \ge 2$), \ref{thm:cutoff}, and the explicit bounds of Theorem~\ref{thm:universal}(1)--(4) to \cite{OAI26emw}, \cite{BKLNW21}, and the separate modular checks of Section~\ref{sec:finite}---using standard axioms (\texttt{lake comparator}, \texttt{nanoda}~0.4.32); source: \url{https://github.com/david44hello/paper_brocard-factorial-powers} (Lean~4 and checks).}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25238881}{First version: December 15, 2026.}\footnotemark[1]\quad This version: December 19, 2026.
+\end{center}
+\footnotetext[1]{Public chronology of this and subsequent claims (all public timestamps in UTC):
+\emph{2026-12-15, 12:50 UTC} --- first version (preprint, Lean~4 formalization, and modular checks) tagged on GitHub at \url{https://github.com/david44hello/paper_brocard-factorial-powers/tree/v1.11} (commit \texttt{64677836});
+\emph{2026-12-15, 12:52 UTC} --- first version published on Zenodo at \url{https://doi.org/10.5281/zenodo.25238881} (latest version at \url{https://doi.org/10.5281/zenodo.25238880} via DataCite);
+\emph{2026-12-15, 14:31 UTC} --- first version published on Hexagon at \url{https://hexagonmath.org/2612.02373v1} (\texttt{hexagon:2612.02373v1});
+\emph{2026-12-16, 12:12 UTC} (announced \emph{2026-12-17}) --- F.~Tariolle posted a subsequent arXiv preprint \cite{Tar26} on Brocard's equation $n! + 1 = m^2$;
+\emph{2026-12-19} --- this revision records the dated public chronology and scope comparison and updates the Page-1 verification note (Footnote~2) and Acknowledgments, leaving all theorems and proofs unchanged.}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We solve Brocard's 1876 problem, posed independently by Ramanujan in 1913: the only pairs of positive integers $(n, m)$ satisfying $n! + 1 = m^2$ are $(4,5)$, $(5,11)$, and $(7,71)$. Earlier searches checked $n \le 10^9$. Using a twelfth-root construction over $\mathbb{Q}(\sqrt{3})$ isolating one sign in the quadratic spectral height method, we bound the product of prime factors of multiplicity one in $n! \pm 1$. This forces $n < 9.3 \times 10^7$ whenever $n! \pm 1$ is powerful (every prime factor divides it at least twice), overlapping the verified range, confirmed independently to $10^8$. When every prime factor has multiplicity at least three, we obtain $n < 10^5$, classifying $n! \pm 1 = m^k$ ($k \ge 2$). The method gives explicit cutoffs for Erd\H{o}s's 1976 problem on powerful values of $2^n \pm 1$ and $n! \pm 1$, proves $|M - n!| > (n!)^{1/10000}$ for powerful $M \ge 1$ and $n \ge 10^8$, and classifies $n! + A = m^2$ for all twenty nonzero integers $1 \le |A| \le 10$. To the extent permitted by Mathlib, the main results are verified in Lean.\footnotemark[2]
+\end{abstract}
+\footnotetext[2]{To the extent permitted by Mathlib, the main results are verified in Lean~4 using standard axioms, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000329&version=1} (version~1); Lean source: \url{https://github.com/david44hello/paper_brocard-factorial-powers/tree/v1.11/lean} (with companion modular checks in the same repository). (Details: the Lean~4 formalization proves the spectral constants, Galois frame, local jet estimates, and small cases, and derives Theorems~\ref{thm:brocard}, \ref{thm:genpow} ($m \ge 2$), \ref{thm:cutoff}, and the explicit bounds of Theorem~\ref{thm:universal}(1)--(4) from the generic spectral input of \cite{OAI26emw}, the cited Chebyshev bounds of \cite{BKLNW21}, and the separate modular checks of Section~\ref{sec:finite} where needed.)}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -188,7 +202,7 @@ Earlier work settled higher exponents and conditional finiteness. For $n! \pm 1 
   }
   \node[below,font=\scriptsize] at (5.3,-1.14) {Positive integer $n$ (schematic scale; axis break before six-fold exponential tower)};
 \end{tikzpicture}
-\caption{Status of Brocard's equation $n! + 1 = m^2$ across $n \in [1, \infty)$ (with $n \in \{1,2,3,6\}$ excluded by inspection). Berndt and Galway \cite{BG00} verified no further solutions up to $n = 10^9$, while effective $abc$ \cite[Theorem~A]{OAI26abc} rules out values above a six-fold exponential tower (coarse threshold $\mathrm{tow}_6(3 \cdot 10^{15})$ at $\varepsilon = 1/2$), leaving the gray interval open. Theorem~\ref{thm:cutoff} rules out all $n \ge 9.3 \times 10^7$, overlapping \cite{BG00} and closing the open gap; Section~\ref{sec:finite} independently verifies $8 \le n \le 10^8$, leaving only $n \in \{4, 5, 7\}$.}
+\caption{Status of Brocard's equation $n! + 1 = m^2$ across $n \in [1, \infty)$, comparing earlier work with what this paper proves (with $n \in \{1,2,3,6\}$ excluded by inspection). Berndt and Galway \cite{BG00} verified no further solutions up to $n = 10^9$, while effective $abc$ \cite[Theorem~A]{OAI26abc} rules out values above a six-fold exponential tower (coarse threshold $\mathrm{tow}_6(3 \cdot 10^{15})$ at $\varepsilon = 1/2$), leaving the gray interval open. Theorem~\ref{thm:cutoff} rules out all $n \ge 9.3 \times 10^7$, overlapping \cite{BG00} and closing the open gap; Section~\ref{sec:finite} independently verifies $8 \le n \le 10^8$, leaving only $n \in \{4, 5, 7\}$.}
 \label{fig:timeline}
 \end{figure}
 
@@ -249,7 +263,7 @@ Q\,W(n! + \sigma) \le \frac{H}{6} + T(n) + 4, \qquad Q := 1 - \sqrt{\frac{5}{8}}
 \end{equation}
 where $T(n)$ measures the local $p$-adic loss from primes dividing $n!$. Three structural features drive \eqref{eq:intro-punchline}. First, complex conjugation in $\operatorname{Gal}(K/F)$ preserves $|z|$ but swaps the two rows of the coordinate matrix $P_0$, inverting the split ratio $t \mapsto 1/\bar{t}$. The $24$ conjugates of $[L(z)]$ over $F$ therefore lie on two concentric regular dodecagons of reciprocal radii $(n!)^{\pm 1/12}$, and rotational and inversion symmetry force the Hermitian frame matrix to equal $I_2$ identically (vanishing off-diagonal frame error, $\epsilon = 0$). Second, the twelfth-root cover has split height $h_{\mathrm{sp}} \approx H/12$, contributing $2h_{\mathrm{sp}} \approx H/6$ to the right-hand side of \eqref{eq:intro-punchline}, whereas every active high-multiplicity prime $p \mid N$ yields a spectral gain of $Q > 1/6$ per unit of weight, leaving a positive excess $(Q - 1/6)H > \frac{49}{1146}\,n(\log n - 1)$. Third, at every prime $p \mid n!$ with $v_p(n!) \ge 12$, passing to the reciprocal coordinate $u = 1/z$ annihilates the first-order $p$-adic jet defect (for $n \ge 100$, this automatically includes the wild primes $p = 2, 3$, since $v_2(n!) \ge 75$ and $v_3(n!) \ge 44$). Only primes in $(n/12, n]$ contribute to $T(n)$, and summation by parts bounds $T(n)$ by a telescoping Chebyshev sum smaller than $0.7416\,n$ for $n \ge 6.1 \times 10^7$.
 
-Because the superlinear excess $\frac{49}{1146}\,n(\log n - 1)$ overtakes the linear loss $0.7416\,n$ (together with the constant $4$) just below $9.3 \times 10^7$---as shown explicitly in \eqref{eq:simple-pos} and Figure~\ref{fig:mechanism}(b)---no powerful integer $n! \pm 1$ can exist for $n \ge 9.3 \times 10^7$. This analytic bound falls inside the range $n \le 10^9$ already checked by Berndt and Galway \cite{BG00}, settling Brocard's problem; we also perform an independent modular check through $10^8$. Extending the cover $z^{12} = -\sigma U/D$ to an arbitrary large integer $X$ and shift $A$ yields the universal gap inequality of Theorem~\ref{thm:universal}. Table~\ref{tab:overview} compares these bounds with earlier work.
+Because the superlinear excess $\frac{49}{1146}\,n(\log n - 1)$ overtakes the linear loss $0.7416\,n$ (together with the constant $4$) just below $9.3 \times 10^7$---as shown explicitly in \eqref{eq:simple-pos} and Figure~\ref{fig:mechanism}(b)---no powerful integer $n! \pm 1$ can exist for $n \ge 9.3 \times 10^7$. This analytic bound falls inside the range $n \le 10^9$ already checked by Berndt and Galway \cite{BG00}, settling Brocard's problem (Figure~\ref{fig:timeline}); we also perform an independent modular check through $10^8$. Extending the cover $z^{12} = -\sigma U/D$ to an arbitrary large integer $X$ and shift $A$ yields the universal gap inequality of Theorem~\ref{thm:universal}. Table~\ref{tab:overview} compares these bounds with earlier work.
 
 \subsection*{Main theorems}
 
@@ -324,6 +338,10 @@ n < \max\bigl\{10^8,\; 1000\log|A|\bigr\}.
 In particular, among the three square shifts, $n! + 1 = m^2$ has only $(4,5)$, $(5,11)$, $(7,71)$, $n! + 4 = m^2$ has no solutions, and $n! + 9 = m^2$ has only $(6,27)$.
 \end{enumerate}
 \end{theorem}
+
+\begin{remark}[Public chronology and scope comparison]\label{rem:chronology}
+Subsequent to the December~15, 2026 public release of this paper (12:50--12:52~UTC on GitHub and Zenodo, 14:31~UTC on Hexagon; see Footnote~1 for dated public links), F.~Tariolle posted a preprint on arXiv on December~16, 2026 (12:12~UTC, announced December~17) on Brocard's equation \cite{Tar26}. Earlier on December~15, 2026, three other preprints \cite{Ber26,Pha26,Sta26} also applied \cite{OAI26emw} to Brocard's equation. Whereas \cite{Ber26,Sta26,Tar26} treat only Brocard's equation $n! + 1 = m^2$ (and \cite{Pha26} treats Brocard, Erd\H{o}s \#936/\#977, and powerful shifts), the present paper goes substantially further via its degree-$12$ cover over $\mathbb{Q}(\sqrt{3})$: in one unified framework, it resolves Brocard's equation (Theorem~\ref{thm:brocard}), classifies all higher factorial powers $n! \pm 1 = m^k$ for $k \ge 2$ via the $3$-full bound $n < 10^5$ (Theorem~\ref{thm:genpow}), gives explicit one-sign simple-prime lower bounds and cutoffs for both halves of Erd\H{o}s Problem~\#936 uniformly across all bases $a \ge 2$, signs, and parities (Theorems~\ref{thm:cutoff} and~\ref{thm:universal}(3)), establishes the universal power-scale powerful-free gap $|M - n!| > (n!)^{1/10000}$ and logarithmic shift cutoff $n < \max\{10^8, 1000\log|A|\}$ (Theorem~\ref{thm:universal}(1)--(2)), and completely classifies all $17$ solutions across all twenty shifted equations $n! + A = m^2$ for $1 \le |A| \le 10$ (Theorem~\ref{thm:universal}(4)), backed by disjoint modular verifications and multi-kernel Lean~4 formalization.
+\end{remark}
 
 \subsection*{Organization}
 
@@ -924,6 +942,7 @@ If instead $W < H_X / 2$, then $Q W < 0.105\,H_X < 0.15\,H_X \le (H_X - \log g)/
 Since $2Q - 1/12 < 1$, $\log g + \log U = \log|A|$, $gN = X + A$, and $10 + Q(1 + 4\log 6) < 12 < 20$, inequality \eqref{eq:prop-gap} follows.
 \end{proof}
 
+\clearpage
 \section{Finite computations}\label{app:finite}
 
 For $35 \le n \le B_0$, each modular check in Proposition~\ref{prop:finite} maintains the recurrence $r_p(n) \equiv n \cdot r_p(n - 1) \pmod p$ for every prime $p$ in an ordered list $\mathcal{P}$ of primes exceeding $B_0$. At each $n \ge 35$, we scan $\mathcal{P}$ in increasing order for a prime $p$ excluding $(r_p(n) + A) \bmod p$ via \eqref{eq:qr-set} (for $d = 2$) or \eqref{eq:fermat-test} (for odd prime $d = \ell$). Because every modulus in Table~\ref{tab:mod-checks} lies below $2 \times 10^8$, all products $n \cdot r_p(n - 1)$ and $x^2$ stay below $4 \times 10^{16} < 2^{64}$, while modular exponentiation in \eqref{eq:fermat-test} uses $128$-bit integer arithmetic. Table~\ref{tab:mod-checks} records the prime lists, ranges, and largest witness prime needed in each computation.
@@ -960,9 +979,15 @@ No solutions. Largest witness needed: $14$th prime (at $\ell = 3$, $A = -1$). \\
 \FloatBarrier
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness. Additionally, the main results have been verified through multi-kernel machine-checked formalization (Lean 4, Comparator, and nanoda; analytic reductions to cited inputs).
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness. Additionally, the main results have been verified through multi-kernel machine-checked formalization (Lean 4, Comparator, and nanoda; registered on Palomar).
 
+\clearpage
 \begin{thebibliography}{99}
+
+\bibitem{Ber26}
+A.~Berish,
+\emph{A proof of the Brocard--Ramanujan conjecture from a dihedral height estimate},
+preprint, December 15, 2026 (09:21~UTC), Zenodo \url{https://doi.org/10.5281/zenodo.25230146} (version~1).
 
 \bibitem{BG00}
 B.~C. Berndt and W.~F. Galway,
@@ -1040,6 +1065,11 @@ M.~Overholt,
 \emph{The Diophantine equation $n! + 1 = m^2$},
 Bull. London Math. Soc. \textbf{25} (1993), no.~2, 104.
 
+\bibitem{Pha26}
+M.~K. Pham,
+\emph{Spectral height bounds for Kummer shifts: Brocard's problem, Erd\H{o}s \#936 \& \#977, powerful neighbours},
+preprint and Lean~4 repository, December 15, 2026 (11:27~UTC), \url{https://github.com/robertkohahimn/kummer-spectral-diophantine} (GitHub).
+
 \bibitem{PS73}
 R.~M. Pollack and H.~N. Shapiro,
 \emph{The next to last case of a factorial Diophantine equation},
@@ -1049,6 +1079,16 @@ Comm. Pure Appl. Math. \textbf{26} (1973), 313--325.
 S.~Ramanujan,
 \emph{Question 469},
 J. Indian Math. Soc. \textbf{5} (1913), 59.
+
+\bibitem{Sta26}
+M.~Stander,
+\emph{A spectral approach to the Brocard--Ramanujan problem},
+preprint, December 15, 2026 (11:46~UTC), Hexagon \url{https://hexagonmath.org/2612.02337v1} (\texttt{hexagon:2612.02337v1}).
+
+\bibitem{Tar26}
+F.~Tariolle,
+\emph{A Lean proof of the Brocard--Ramanujan conjecture},
+preprint, December 16, 2026 (12:12~UTC), arXiv:2612.26449, \url{https://arxiv.org/abs/2612.26449} (arXiv~v1).
 
 \end{thebibliography}
 
