@@ -11,7 +11,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 module
 
 public import BrocardFactorial.Core
-public import BrocardFactorial.EMWExternal
+public import BrocardFactorial.EMW.Defs
 import BrocardFactorial.DeriveSpectralCoverBounds
 import BrocardFactorial.SpectralConstants
 import BrocardFactorial.LegendreTelescoping
@@ -26,7 +26,7 @@ import Mathlib.Tactic
 # Target 5 — Quantitative Cutoffs for Theorem 1.3 and Proposition 5.1
 
 Proves `target5_thm13_and_prop51_explicit_cutoffs` given `BKLNWBounds chebyshevTheta`
-and `EMWExternalInput` (deriving `SpectralCoverBounds` via `target11_derive_spectral_cover_bounds`):
+and `EMW.EMWPrintedInput` (deriving `SpectralCoverBounds` via `target11_derive_spectral_cover_bounds`):
 - Lemma 2.1(1): prime `p ∈ (n/2, n]` with `p > 3` and `v_p(n!) = 1` for `n ≥ 100`
   (hence `¬ IsPowerful n!`);
 - Lemma 4.3 / v1.04 Lemma 3.5: `T(n) < 0.7416 * n` for `n ≥ 61000000`;
@@ -421,7 +421,7 @@ private lemma threeFull_cutoff_100k
 /-- **Target 5 (Lemma 2.1(1), Lemma 4.3 Eq. (4.7), Theorem 1.3(2)–(3), Prop. 5.1 — Reduction).** -/
 public theorem target5_thm13_and_prop51_explicit_cutoffs
     (hBKLNW : BKLNWBounds chebyshevTheta)
-    (hEMW : EMWExternalInput) :
+    (hEMW : EMW.EMWPrintedInput) :
     (∀ n : ℕ, 100 ≤ n →
       (∃ p : ℕ, Nat.Prime p ∧ n / 2 < p ∧ p ≤ n ∧ 3 < p ∧ (Nat.factorial n).factorization p = 1) ∧
       ¬ IsPowerful (Nat.factorial n)) ∧

@@ -30,6 +30,14 @@ public import BrocardFactorial.PlacewiseFlags
 public import BrocardFactorial.IntegralFlags
 public import BrocardFactorial.JetTransfer
 public import BrocardFactorial.EMWExternal
+public import BrocardFactorial.EMW.Defs
+public import BrocardFactorial.EMW.FieldSetup
+public import BrocardFactorial.EMW.GaloisCosets
+public import BrocardFactorial.EMW.PlacesAndNorms
+public import BrocardFactorial.EMW.SplitHeight
+public import BrocardFactorial.EMW.ScoreIntegral
+public import BrocardFactorial.EMW.WedgeStability
+public import BrocardFactorial.EMW.Assembly
 public import BrocardFactorial.CoverFieldTower
 public import BrocardFactorial.CoverConjugateFrame
 public import BrocardFactorial.DeriveSpectralCoverBounds

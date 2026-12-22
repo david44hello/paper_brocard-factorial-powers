@@ -20,11 +20,11 @@ The parameters c, loss and pole at p are in units of log p. The local
 split ratios are allowed to range over a set containing every image of
 the point. The tests impose no particular polynomial equation on it.
 
-The unramified field can be any subfield containing the ground field
-and the twelfth roots of unity. In the application of [OAI26emw, §15.2],
-one takes the unramified compositum of the local base with the cyclotomic
-field. A flag change acts on the split pair by a matrix with integral
-entries and determinant of norm one.
+The subfield `K` can be any subfield of `ℂ_[p]` satisfying `ContainsDirections`
+(containing `ℚ_p` and the twelfth roots of unity); its intended external
+realization in `[OAI26emw, §§15.2, 15.4]` is the unramified compositum of the
+local base with the cyclotomic field. A flag change acts on the split pair by a
+matrix with integral entries and determinant of norm one.
 -/
 
 @[expose] public section
@@ -52,10 +52,12 @@ def ActiveTest (z : ℂ_[p]) (C q : ℝ) : Prop :=
         ‖a*z + b‖ = 1 ∧ (c*z + d) / (a*z + b) ∈ K ∧
           ‖(c*z + d) / (a*z + b)‖ = (p : ℝ) ^ (-C)
 
-/-- Test against arbitrary first-order rings with integral brackets and
-canonical lifts as in [OAI26emw, Lemma 2.7, Def. 2.8]. Whenever an integral
-power is a ground-field scalar, its canonical lift is integral with the
-same Gauss norm. Neither the exponent nor that scalar is prescribed. -/
+/-- Test against arbitrary `JetRing` data and individual elements `v, b, Z`
+satisfying the displayed evaluation, decomposition, size, and scalar-power
+laws (modeled on `[OAI26emw, Lemma 2.7, Def. 2.8]`, without requiring a
+canonical lift map or coherence across different `u`). Whenever an integral
+power is a ground-field scalar, the corresponding power of `v` lifts to `A`
+with the same seminorm. Neither the exponent nor that scalar is prescribed. -/
 def BracketBound (u : ℂ_[p]) (loss : ℝ) : Prop :=
   ∀ (A B : Type) [CommRing A] [CommRing B] (J : JetRing p A B)
     (v b : B) (Z : A), J.θ v = u → v = J.i Z + J.i J.ξ * b → J.G Z = ‖u‖ →

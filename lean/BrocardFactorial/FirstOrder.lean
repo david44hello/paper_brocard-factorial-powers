@@ -18,9 +18,11 @@ import Mathlib.Tactic
 # The first-order bound at inactive places
 
 The data below are stated in multiplicative norms, with |p| = p⁻¹.
-The hypotheses on the integral ring and its first-order quotient are the
-parts of [OAI26emw, Lemma 2.7 and Definition 2.8] used here. In particular
-no estimate on a derivative of the twelfth root is an input.
+The hypotheses below model the integral ring and first-order quotient calculation
+using only the algebraic laws from [OAI26emw, Lemma 2.7 and Definition 2.8] needed
+here (the abstract interface does not force surjectivity of i, a square-zero
+evaluation kernel, or algebraic locality). In particular no estimate on a
+derivative of the twelfth root is an input.
 -/
 
 @[expose] public section
@@ -30,10 +32,14 @@ noncomputable section
 
 variable {A B : Type*} [CommRing A] [CommRing B] {p : ℕ} [Fact p.Prime]
 
-/-- Integral lift data for a square-zero thickening. The Gauss norm on A
-is denoted by G. The element ξ generates the evaluation kernel on A.
-The map from the first-order kernel to the residue field is well defined
-by the annihilator condition. -/
+/-- Abstract commutative-ring data modeling a first-order quotient with distinguished
+element `ξ` whose image `i ξ` has square zero. The laws below record only the
+algebraic properties used in the first-order calculation (they do not require `i` to
+be surjective, `ker θ` to have square zero, or either ring to be algebraically local).
+The real-valued function `G` is a multiplicative ultrametric seminorm on `A`
+dominating `‖θ (i ·)‖` with `G ξ = p^{-g₀(p)}` (its intended external realization is
+the canonical period ring, first-order quotient, and Gauss norm on `A_{F₀}` in
+`[OAI26emw, Lemma 2.7 and Definition 2.8]`). -/
 structure JetRing (p : ℕ) [Fact p.Prime] (A B : Type*) [CommRing A] [CommRing B] where
   i : A →+* B
   θ : B →+* ℂ_[p]
@@ -52,7 +58,7 @@ structure JetRing (p : ℕ) [Fact p.Prime] (A B : Type*) [CommRing A] [CommRing 
 namespace JetRing
 variable (J : JetRing p A B)
 
-/-- Equation (3.5) in the first-order quotient, including the derivative factor. -/
+/-- Abstract first-order expansion modeling equation (3.5), including the derivative factor. -/
 theorem power_coefficient {u b Z : B} (hu : u = Z + J.i J.ξ * b) :
     u ^ 12 - Z ^ 12 = J.i J.ξ * (12 * Z ^ 11 * b) := by
   have hf (n : ℕ) : u ^ (n+1) = Z ^ (n+1) + J.i J.ξ * ((↑n + 1) * Z ^ n * b) := by

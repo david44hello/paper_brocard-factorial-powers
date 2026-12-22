@@ -19,9 +19,9 @@ import Mathlib.Tactic.Ring
 # Hensel lifting for the twelfth-power cover
 
 Write the cover as D z^12 = D - N, avoiding division in the integral polynomial.
-Whenever m = v_p(N) > 2 v_p(12), a single lift y in the ground field works for
-every choice of z. The direction z/y is the unique twelfth root of unity at
-distance p^(-(m-v_p(12))). This includes the wild cases of Proposition 6.1.
+Whenever p ∤ D, N ≠ 0, and m = v_p(N) > 2 v_p(12), a single unit lift y in the
+ground field works for every choice of z. The direction z/y is the unique twelfth
+root of unity at distance p^(-(m-v_p(12))). This includes the wild cases (p = 2, 3).
 -/
 
 public section

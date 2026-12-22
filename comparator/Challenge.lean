@@ -11,29 +11,26 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 module
 
 public import BrocardFactorial.Core
-public import BrocardFactorial.EMWExternal
+public import BrocardFactorial.EMW.Defs
 
 /-!
 # Frozen Statement Challenge for `BrocardFactorial`
 
-Exact theorem statements (`theorem ... := by sorry`) for all 12 headline targets
+Exact theorem statements (`theorem ... := by sorry`) for all 14 headline targets
 checked by Lake Comparator (`comparator.json`) for
-*Resolution of Brocard's Problem, Complete Classification of Generalized Factorial Powers
-`n! ± 1 = m^k`, Quantitative Simple Prime Factors of `n! ± 1` and `a^n ± 1`, and Power-Scale
-Gaps Around Factorials*.
+*Brocard's (1876) Problem Solved: Only Three Solutions Exist*.
 
-- **Targets 1–4 and 6–9** are standalone unconditional Lean 4 + Mathlib theorems (strictly
+- **Targets 1–4, 6–9, and 13** are standalone unconditional Lean 4 + Mathlib theorems (strictly
   `[propext, Classical.choice, Quot.sound]`; Targets 8–9 are standalone implications taking the
   stated intermediate paper estimates as explicit premises).
-- **Target 11** derives this paper's specialized `SpectralCoverBounds` (Eqs. 4.4, 5.3, and
-  combined 6.6 + 6.8) inside Lean from the generic external `[OAI26emw]` spectral corollary
-  `EMWExternalInput` (zero factorial or degree-12 cover assumptions) via `CoverFieldTower`
-  and `LocalJetAndDefects`.
-- **Targets 5, 10, and 12** prove the headline reductions (Theorems 1.1, 1.2, 1.3(2)–(3),
-  1.4(1)–(4), Prop. 5.1) given strictly external inputs: `BKLNWBounds chebyshevTheta` (`[BKLNW21]`),
-  `EMWExternalInput` (generic corollary of `[OAI26emw]`), and (for Target 10 only)
-  `FiniteSweepWitnesses 35 100000000 35 100000` (Section 7 deterministic modular verifier).
--/
+- **Target 11** derives this paper's specialized `SpectralCoverBounds` (Props. 2.4, 3.1, 3.2)
+  inside Lean from strictly printed `[OAI26emw]` (`EMW.EMWPrintedInput`) via `EMW.Assembly`,
+  `CoverFieldTower`, and `LocalJetAndDefects`.
+- **Targets 5, 10, 12, and 14** prove the headline reductions (Theorems 1.1, 1.2, 1.3(2)–(3),
+  1.4(1)–(4), Prop. 3.1) given strictly external inputs: `BKLNWBounds chebyshevTheta` (`[BKLNW21]`),
+  `EMW.EMWPrintedInput` (strictly printed `[OAI26emw]` local period rings and placewise spectral
+  inequality `(15.6)`), and (for Target 10 only)
+  `FiniteSweepWitnesses 35 100000000 35 100000` (Section 4 deterministic modular verifier). -/
 
 @[expose] public section
 
@@ -43,13 +40,13 @@ open scoped BigOperators
 
 /-! ### Target 1 — Exact Spectral Constants and Simple Prime Factor Algebra (Unconditional) -/
 
-/-- **Target 1 (Sec. 1 Eq. (1.2), Lemma 4.1 Eq. (4.3), Prop. 5.1 Eq. (5.2), Prop. 6.1/Cor. 6.2 constants — Unconditional):**
+/-- **Target 1 (v4 Sec. 1 Eq. (1.2), Lem. A.2 Eq. (A.6), Prop. 3.1 Eq. (A.9), Prop. 3.2/Cor. 3.3 constants — Unconditional):**
 1. `IsPowerful M ↔ 1 ≤ M ∧ simplePrimeProd M = 1`, `simplePrimeProd M ∣ M`, `1 ≤ simplePrimeProd M`,
    and `IsThreeFull M → IsPowerful M`;
 2. Exact closed form `QStar = 1 - √(5/8)` and rational bounds `40/191 < QStar < 21/100`,
    `49/1146 < QStar - 1/6`, `49/240 < 1 - 1/(6 QStar)`, `1/QStar < 191/40`;
 3. Exact closed form `QThree = (4 √(8/9) - 2)/7` and bounds `43/500 < QThree - 1/6`, `QThree < 1`;
-4. Exact spectral constant ceilings for Prop. 6.1 & Cor. 6.2: `2 QStar - 1/12 < 1`,
+4. Exact spectral constant ceilings for Prop. 3.2 & Cor. 3.3: `2 QStar - 1/12 < 1`,
    `10 + QStar(1 + 4 log 6) < 20`, `20 / QStar < 191/2`, `0 < (49/240) * 1000 * log 2 - 191/2`,
    and `600 < 1000 * log 2`. -/
 theorem target1_spectral_constants_and_simple_primes :
@@ -76,7 +73,7 @@ theorem target1_spectral_constants_and_simple_primes :
 2. Factorial logarithm lower bound `n(log n - 1) < log(n!)` for all `n ≥ 2` (Eq. 4.8);
 3. Exact harmonic sum `∑_{r=2}^{12} 1/r = 58301 / 27720 > 2.1032106` (Section 4.2);
 4. Wild-prime Legendre lower bounds: `v₂(n!) ≥ 30` and `v₃(n!) ≥ 18` for `n ≥ 100` (Lemma 3.1),
-   and `n ≤ 2 * v₂(n!)` for `n ≥ 8` (Section 5);
+   and `n ≤ 2 * v₂(n!)` for `n ≥ 8` (v4 Sec. 3.1);
 5. Zero tame loss for high powers `T_{a^n} = 0` for `a ≥ 2, n ≥ 12` (Corollary 6.2). -/
 theorem target2_telescoping_legendre_and_factorial_log :
     (∀ n : ℕ, 1 ≤ n →
@@ -118,7 +115,7 @@ theorem target3_higher_power_two_adic_and_small_n_exact :
 
 /-! ### Target 4 — Modular Prime-Witness Soundness and Quadratic-Residue Cardinality (Unconditional) -/
 
-/-- **Target 4 (Section 7.1 Eqs. (7.1)–(7.2) — Unconditional):**
+/-- **Target 4 (v4 Section 4 Eqs. (4.1)–(4.2) — Unconditional):**
 1. Square modular witness soundness: `IsSquareModWitness p B → ∀ m : ℤ, B ≠ m²`;
 2. Exact QR bitset equivalence and popcount cardinality `|Q_p| = (p + 1) / 2` for every odd prime `p` (Eq. 7.2);
 3. Odd-power Fermat witness soundness: `IsOddPowerModWitness p ℓ B → ∀ m : ℤ, B ≠ m^ℓ` (Eq. 7.1);
@@ -136,20 +133,20 @@ theorem target4_modular_witness_soundness_and_qr_card :
       (∃ ℓ u : ℕ, Nat.Prime ℓ ∧ Odd ℓ ∧ 2 ≤ u ∧ B = (u : ℤ) ^ ℓ)) := by
   sorry
 
-/-! ### Target 5 — Quantitative Cutoffs for Theorem 1.3 and Proposition 5.1 (Given `[BKLNW21]` & `[OAI26emw]`) -/
+/-! ### Target 5 — Quantitative Cutoffs for Theorem 1.3 and Proposition 3.1 (Given `[BKLNW21]` & `[OAI26emw]`) -/
 
-/-- **Target 5 (Lemma 2.1(1), Lemma 4.3 Eq. (4.7), Theorem 1.3(2)–(3), Prop. 5.1 — Reduction):**
-Given `hBKLNW : BKLNWBounds chebyshevTheta` and `hEMW : EMWExternalInput`:
+/-- **Target 5 (Lemma 2.1(1), Lemma 2.5, Theorem 1.3(2)–(3), Prop. 3.1 — Reduction):**
+Given `hBKLNW : BKLNWBounds chebyshevTheta` and `hEMW : EMW.EMWPrintedInput`:
 1. Lemma 2.1(1): every `n ≥ 100` admits a prime `p ∈ (n/2, n]` with `p > 3` and `v_p(n!) = 1`
    (in particular `¬ IsPowerful (Nat.factorial n)`);
 2. Lemma 4.3 / v1.04 Lemma 3.5: `tameLoss (Nat.factorial n) < 0.7416 * n` for every `n ≥ 61000000`;
 3. Theorem 1.3(2) Eqs. (1.6)–(1.7): explicit one-sign lower bound on `log P(n! + σ)` for `n ≥ 100`
    and strict positivity for `n ≥ 93000000`;
-4. Theorem 1.3(3) & Prop. 5.1 cutoffs: powerful `n! + σ` forces `n < 93000000` (`< 10^8`);
+4. Theorem 1.3(3) & Prop. 3.1 cutoffs: powerful `n! + σ` forces `n < 93000000` (`< 10^8`);
    3-full `n! + σ` forces `n < 100000`. -/
 theorem target5_thm13_and_prop51_explicit_cutoffs
     (hBKLNW : BKLNWBounds chebyshevTheta)
-    (hEMW : EMWExternalInput) :
+    (hEMW : EMW.EMWPrintedInput) :
     (∀ n : ℕ, 100 ≤ n →
       (∃ p : ℕ, Nat.Prime p ∧ n / 2 < p ∧ p ≤ n ∧ 3 < p ∧ (Nat.factorial n).factorization p = 1) ∧
       ¬ IsPowerful (Nat.factorial n)) ∧
@@ -203,12 +200,12 @@ theorem target6_galois_orbit_frame_and_split_height :
 
 /-! ### Target 7 — Local Jet Defects, Stability Margin, and Archimedean Ceilings (Unconditional) -/
 
-/-- **Target 7 (Sec. 3.1–3.2 Eqs. (3.1), (3.6)–(3.7), Prop. 4.2/5.1/6.1 constants — Unconditional):**
-1. Local jet-defect cases (Lemma 3.1): `Δ_p(r) = 0` for `(p > 3, r ≥ 12)`, `(p = 2, r ≥ 30)`,
+/-- **Target 7 (v4 Sec. 2.1, Lem. 2.3, Lems. A.1–A.2, Props. 2.4/3.1/3.2 constants — Unconditional):**
+1. Local jet-defect cases (Lemma 2.3): `Δ_p(r) = 0` for `(p > 3, r ≥ 12)`, `(p = 2, r ≥ 30)`,
    `(p = 3, r ≥ 18)`, and `Δ_p(r) = 1 - r/12` for `(p > 3, 1 ≤ r ≤ 11)`;
-2. Wild-prime combined inactive bound `(5/2) log 2 + (3/2) log 3 < 4` (Prop. 6.1 Step 3);
-3. Stability margin `ρ > RStar / 2` and `ρ > RThree / 2` for `H ≥ 363`, `D ≥ 1`, `W ≥ H/2` (Lemma 3.2);
-4. Archimedean constant ceilings `< 4` for Prop. 4.2 (Eq. 4.5) and Prop. 5.1 (Eq. 5.3). -/
+2. Wild-prime combined inactive bound `(5/2) log 2 + (3/2) log 3 < 4` (App. B Step 3);
+3. Stability margin `ρ > RStar / 2` and `ρ > RThree / 2` for `H ≥ 363`, `D ≥ 1`, `W ≥ H/2` (Lemma A.1);
+4. Archimedean constant ceilings `< 4` for Prop. 2.4 (Eq. 2.12) and Prop. 3.1 (Eq. A.10). -/
 theorem target7_local_defect_and_stability_margin :
     ((∀ p r : ℕ, Nat.Prime p → 3 < p → 12 ≤ r → localDefect p r = 0) ∧
       (∀ r : ℕ, 30 ≤ r → localDefect 2 r = 0) ∧
@@ -229,9 +226,9 @@ theorem target7_local_defect_and_stability_margin :
 
 /-! ### Target 8 — Universal Gap Algebraic Closure and Erdős #936 `a^n ± 1` (Unconditional) -/
 
-/-- **Target 8 (Proposition 6.1 algebraic closure, Step 3 prime-loss inequality, Corollary 6.2 — Standalone Implications):**
-1. Prop. 6.1 Step 3 inactive prime-loss bound for `p > 3` dividing `DU = (X/g) U` with `Coprime D U`;
-2. Prop. 6.1 algebraic closure: for any `X ≥ 2` (`log X ≥ 600`) and nonzero `A` (`X + A > 0`),
+/-- **Target 8 (v4 Proposition 3.2 algebraic closure, App. B Step 3 prime-loss inequality, Corollary 3.3 — Standalone Implications):**
+1. App. B Step 3 inactive prime-loss bound for `p > 3` dividing `DU = (X/g) U` with `Coprime D U`;
+2. Prop. 3.2 algebraic closure: for any `X ≥ 2` (`log X ≥ 600`) and nonzero `A` (`X + A > 0`),
    the combined Step-4 bound (6.6)+(6.8) (in the `log |A| ≤ log X / 10` regime) implies the
    universal gap inequality `log |A| + QStar log P(X + A) ≥ (QStar - 1/6) log X - T_X - 20` (Eq. 6.1 / 1.8);
 3. Corollary 6.2 / Theorem 1.4(3): for any `a ≥ 2`, `n ≥ 1000`, `σ ∈ {1, -1}`, Eq. (6.1) at
@@ -300,9 +297,9 @@ theorem target9_power_scale_gap_and_log_cutoff :
 
 /-- **Target 10 (Theorems 1.1, 1.2, 1.4(2)–(4) — Complete End-to-End Reduction):**
 Given `hBKLNW : BKLNWBounds chebyshevTheta` (`[BKLNW21]`),
-`hEMW : EMWExternalInput` (generic external corollary of `[OAI26emw]`, pp. 10–17 & 160–166;
-our paper's specialized `SpectralCoverBounds` are proved inside Lean by Target 11), and
-`hSweep : FiniteSweepWitnesses 35 100000000 35 100000` (Section 7 modular verifier):
+`hEMW : EMW.EMWPrintedInput` (strictly printed `[OAI26emw]` local period rings and placewise
+spectral inequality `(15.6)`; all bridging steps and `SpectralCoverBounds` are proved inside Lean),
+and `hSweep : FiniteSweepWitnesses 35 100000000 35 100000` (Section 4 modular verifier):
 1. **Theorem 1.1 (Brocard's Problem):** `n! + 1 = m²` (`n, m ≥ 1`) iff `(n, m) ∈ {(4,5), (5,11), (7,71)}`;
 2. **Theorem 1.2 (Generalized Factorial Powers `n! ± 1 = m^k`, `n ≥ 1, m ≥ 2, k ≥ 2`):**
    `n! + 1 = m^k` iff `(n, m, k) ∈ {(4,5,2), (5,11,2), (7,71,2)}`, and `n! - 1 ≠ m^k`;
@@ -313,7 +310,7 @@ our paper's specialized `SpectralCoverBounds` are proved inside Lean by Target 1
    `n! + A = m²` (`n ≥ 1, m ≥ 0`) iff `(n, A, m) ∈ smallShiftSolutions` (exact `17` triples). -/
 theorem target10_brocard_generalized_powers_and_shift_classification
     (hBKLNW : BKLNWBounds chebyshevTheta)
-    (hEMW : EMWExternalInput)
+    (hEMW : EMW.EMWPrintedInput)
     (hSweep : FiniteSweepWitnesses 35 100000000 35 100000) :
     (∀ n m : ℕ, 1 ≤ n → 1 ≤ m →
       (Nat.factorial n + 1 = m ^ 2 ↔
@@ -332,25 +329,23 @@ theorem target10_brocard_generalized_powers_and_shift_classification
       ((Nat.factorial n : ℤ) + A = (m : ℤ) ^ 2 ↔ (n, A, m) ∈ smallShiftSolutions)) := by
   sorry
 
-/-! ### Target 11 — Derivation of `SpectralCoverBounds` from Generic External `EMWExternalInput` -/
+/-! ### Target 11 — Derivation of `SpectralCoverBounds` from Strictly Printed `[OAI26emw]` Input -/
 
-/-- **Target 11 (Sections 2–6, Props. 4.2, 5.1, 6.1 spectral step — Reduction from `[OAI26emw]`):**
+/-- **Target 11 (Sections 2–3, Props. 2.4, 3.1, 3.2 spectral step — Reduction from `[OAI26emw]`):**
 Derives all three clauses of `SpectralCoverBounds (fun M => Real.log (simplePrimeProd M : ℝ)) tameLoss`
-(Eqs. 4.4, 5.3, and combined 6.6 + 6.8) from the generic external `[OAI26emw]` spectral corollary
-`EMWExternalInput` via `CoverFieldTower` (`exists_cover_galois_field`), `LocalJetAndDefects`
-(`cover_local_data`, `cover_loss_le`, `factorial_local_weights`, `contact_le_log`, `contact_lower`),
-and unconditional targets (`target1`, `target7`). -/
+inside Lean from `EMW.EMWPrintedInput` (strictly printed `[OAI26emw]`) via `EMW.Assembly`,
+`CoverFieldTower`, `LocalJetAndDefects`, and unconditional targets (`target1`, `target7`). -/
 theorem target11_derive_spectral_cover_bounds
-    (hEMW : EMWExternalInput) :
+    (hEMW : EMW.EMWPrintedInput) :
     SpectralCoverBounds (fun M => Real.log (simplePrimeProd M : ℝ)) tameLoss := by
   sorry
 
 /-! ### Target 12 — Full Theorem 1.4(1) Universal Gap and Theorem 1.4(2) Chain & Cutoff -/
 
-/-- **Target 12 (Theorem 1.4(1) / Prop. 6.1 & Full Theorem 1.4(2) — Reduction without Finite Sweep):**
-Given `hBKLNW : BKLNWBounds chebyshevTheta` (`[BKLNW21]`) and `hEMW : EMWExternalInput`
-(generic corollary of `[OAI26emw]`):
-1. **Theorem 1.4(1) / Proposition 6.1 (Universal Gap Inequality, Eq. 6.1 / 1.8):**
+/-- **Target 12 (Theorem 1.4(1) / Prop. 3.2 & Full Theorem 1.4(2) — Reduction without Finite Sweep):**
+Given `hBKLNW : BKLNWBounds chebyshevTheta` (`[BKLNW21]`) and `hEMW : EMW.EMWPrintedInput`
+(strictly printed `[OAI26emw]`):
+1. **Theorem 1.4(1) / Proposition 3.2 (Universal Gap Inequality, Eq. 3.3 / 1.11):**
    For every integer `X ≥ 2` with `log X ≥ 600` and every nonzero `A : ℤ` with `X + A > 0`,
    `(QStar - 1/6) log X - T_X - 20 ≤ log |A| + QStar log P(X + A)`;
 2. **Theorem 1.4(2) Full Power-Scale Gap Chain (Eq. 1.9):**
@@ -361,7 +356,7 @@ Given `hBKLNW : BKLNWBounds chebyshevTheta` (`[BKLNW21]`) and `hEMW : EMWExterna
    then `(n : ℝ) < max 10^8 (1000 log |A|)`. -/
 theorem target12_theorem14_universal_gap_and_full_cutoff
     (hBKLNW : BKLNWBounds chebyshevTheta)
-    (hEMW : EMWExternalInput) :
+    (hEMW : EMW.EMWPrintedInput) :
     (∀ (X : ℕ) (A : ℤ), 2 ≤ X → 600 ≤ Real.log (X : ℝ) → A ≠ 0 → 0 < (X : ℤ) + A →
       (QStar - 1 / 6) * Real.log (X : ℝ) - tameLoss X - 20 ≤
         Real.log (|A| : ℝ) + QStar * Real.log (simplePrimeProd (Int.toNat ((X : ℤ) + A)) : ℝ)) ∧
@@ -374,6 +369,30 @@ theorem target12_theorem14_universal_gap_and_full_cutoff
       (IsPowerful (Int.natAbs ((Nat.factorial n : ℤ) + A)) ∨
         ∃ m k : ℕ, 2 ≤ k ∧ (Nat.factorial n : ℤ) + A = (m : ℤ) ^ k) →
       (n : ℝ) < max (100000000 : ℝ) (1000 * Real.log (|A| : ℝ))) := by
+  sorry
+
+/-! ### Target 13 — Theorem 1.2 Base-Case Addendum (`m ∈ {0, 1}`, Unconditional) -/
+
+/-- **Target 13 (Theorem 1.2 base-case addendum for `m ∈ {0, 1}` — Unconditional):**
+For every `n ≥ 1`, `m ∈ {0, 1}`, and `k ≥ 2`, `n! + 1 ≠ m^k`, and `n! - 1 = m^k` holds
+if and only if `(n, m) = (1, 0)` (`1! - 1 = 0^k`) or `(n, m) = (2, 1)` (`2! - 1 = 1^k`). -/
+theorem target13_theorem12_base_cases_zero_one :
+    ∀ (n m k : ℕ), 1 ≤ n → m ≤ 1 → 2 ≤ k →
+      Nat.factorial n + 1 ≠ m ^ k ∧
+      ((Nat.factorial n : ℤ) - 1 = (m : ℤ) ^ k ↔ (n = 1 ∧ m = 0) ∨ (n = 2 ∧ m = 1)) := by
+  sorry
+
+/-! ### Target 14 — Theorem 1.4(2) Asymptotic Powerful Gap Exponent -/
+
+/-- **Target 14 (Theorem 1.4(2) asymptotic exponent — Reduction without Finite Sweep):**
+Given `hBKLNW : BKLNWBounds chebyshevTheta` and `hEMW : EMW.EMWPrintedInput`, as `n → ∞`,
+every powerful integer `M` lies at distance at least `(n!)^{5/6 - √(5/8) - o(1)}` from `n!`. -/
+theorem target14_theorem14_asymptotic_powerful_gap
+    (hBKLNW : BKLNWBounds chebyshevTheta)
+    (hEMW : EMW.EMWPrintedInput) :
+    ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ M : ℕ, IsPowerful M →
+      (Nat.factorial n : ℝ) ^ (5 / 6 - Real.sqrt (5 / 8) - ε) ≤
+        |((M : ℤ) - (Nat.factorial n : ℤ) : ℝ)| := by
   sorry
 
 end BrocardFactorial

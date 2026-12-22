@@ -16,12 +16,13 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-!
-# Strictly External `[OAI26emw]` Generic Spectral Corollary Interface
+# Derived Intermediate `[OAI26emw]` Prime-Indexed Spectral Interface
 
-States `EMWExternalInput`, a generic corollary of `[OAI26emw]` (`Lemma 2.7`, `Definition 2.8`,
-`Definitions 3.2–3.4`, `Theorem 3.5`, `Definition 3.6`, `Section 15.2`, `Section 15.3`,
-`Lemmas 15.8–15.10`, `Definition 15.11`, and `Lemma 15.12`, pp. 10–17 & 160–166), NOT a verbatim
-statement of Theorem 3.5 alone.
+States `EMWExternalInput`, an intermediate prime-indexed corollary of `[OAI26emw]` (`Lemma 2.7`,
+`Definition 2.8`, `Definitions 3.2–3.4`, `Theorem 3.5`, `Definition 3.6`, `Section 15.2`,
+`Section 15.3`, `Lemmas 15.8–15.10`, `Definition 15.11`, and `Lemma 15.12`, pp. 10–17 & 160–166),
+now **proved inside Lean** from `EMW.EMWPrintedInput` by `EMW.emwExternalInput_of_printed_emw`
+in `BrocardFactorial/EMW/Assembly.lean`.
 
 It applies to an arbitrary totally imaginary finite Galois extension `E / ℚ` containing a
 primitive `12`-th root of unity `ζ` (so `F = ℚ(√3) ⊆ K = ℚ(ζ₁₂) ⊆ E`, `2 D_F = log 12`, and
@@ -29,24 +30,12 @@ primitive `12`-th root of unity `ζ` (so `F = ℚ(√3) ⊆ K = ℚ(ζ₁₂) �
 norm `‖ι z‖ = M⁻¹` (`M ≥ 4`) at every complex embedding and uniform finite-place local data
 `EMWLocalData`.
 
-## External Translation Boundary (Outside Lean)
-The translation from the cited `[OAI26emw]` results to `EMWExternalInput` remains outside Lean:
-1. Existence and properties of the unramified compositum `F₀nr` (`§15.2`) and ramified Witt /
-   canonical first-order lifts in `A_{F₀}` and `D_{F₀}` (`Lemma 2.7`, `Def. 2.8`, `Def. 15.11`,
-   `Lemma 15.12`);
-2. `rank T_λ = 2` from the two reciprocal split-ratio moduli `M^{±1}` (`M ≥ 4 > 1`) across the
-   two `Gal(E/F)` cosets, split height `h_sp = Hfin + (1/2) log(1 + M⁻²)` via normalized local
-   degree weights `∑_{v ∣ p} n_v = 1`, and off-diagonal frame bound `ε = 2 / M ≤ 1 / 2`
-   (`§15.3`, `Lemma 15.9`);
-3. Representative-independent global flag choices (`Def. 3.2–3.4`, `Lemma 15.8`, `Lemma 15.10`) —
-   supported in Lean by `PlacewiseFlags.lean` (coherence across embeddings of a place),
-   `IntegralFlags.lean` (explicit global primitive determinant-one `ℤ[ζ + ζ⁻¹]` flag bases for
-   all twelve directions), and `JetTransfer.lean` (transfer of `Lemma 15.12` first-order bounds
-   and `Def. 3.2(iii)` realization from the ring/lift data).
-
-Zero factorial-specific, `12`-th-power-cover (`z^{12} = -σ U / D`), `tameLoss`, or
-`simplePrimeProd` assumptions appear in this module.
--/
+## Derived Intermediate Interface
+`EMWExternalInput` is now proved inside Lean from `EMW.EMWPrintedInput` (strictly printed
+`[OAI26emw]` local period rings and placewise eq. `(15.6)`) by `EMW.emwExternalInput_of_printed_emw`
+in `BrocardFactorial/EMW/Assembly.lean`, using `EMW.FieldSetup`, `EMW.GaloisCosets`,
+`EMW.PlacesAndNorms`, `EMW.SplitHeight`, `EMW.ScoreIntegral`, `EMW.WedgeStability`, and
+`JetTransfer.realize_place`. All headline targets take `EMW.EMWPrintedInput` directly. -/
 
 namespace BrocardFactorial
 

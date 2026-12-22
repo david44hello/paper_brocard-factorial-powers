@@ -11,7 +11,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 module
 
 public import BrocardFactorial.Core
-public import BrocardFactorial.EMWExternal
+public import BrocardFactorial.EMW.Defs
 import BrocardFactorial.DeriveSpectralCoverBounds
 import BrocardFactorial.SpectralConstants
 import BrocardFactorial.LegendreTelescoping
@@ -23,17 +23,13 @@ import BrocardFactorial.PowerScaleGap
 import Mathlib.Tactic
 
 /-!
-# Target 10 — End-to-End Assembly: Brocard's Problem, `n! ± 1 = m^k`, Erdős #936, and All 20 Shifts
+# Targets 10, 12, 13, 14 — End-to-End Assembly: Brocard's Problem, `n! ± 1 = m^k`, Erdős #936, All 20 Shifts, Base Cases `m ∈ {0, 1}`, and Asymptotic Powerful Gap
 
-Proves `target10_brocard_generalized_powers_and_shift_classification` by combining Targets 1–5
-and Targets 8–9 and Target 11 with `BKLNWBounds chebyshevTheta`, `EMWExternalInput`, and
-`FiniteSweepWitnesses 35 100000000 35 100000`:
-- Theorem 1.1: Brocard's Problem (`n! + 1 = m²` for `n, m ≥ 1`);
-- Theorem 1.2: Complete classification of generalized factorial powers `n! ± 1 = m^k`
-  (`n ≥ 1, m ≥ 2, k ≥ 2`);
-- Theorem 1.4(2)–(3): Short power-scale gap `(n!)^{1/10000} < |M - n!|` for `n ≥ 10^8` and
-  Erdős #936 bound `0 < (49/240) n log a - 191/2 ≤ log P(a^n ± 1)` for `a ≥ 2, n ≥ 1000`;
-- Theorem 1.4(4): Complete classification of all `20` shifts `1 ≤ |A| ≤ 10` (`17` triples).
+Proves `target10_brocard_generalized_powers_and_shift_classification`,
+`target12_theorem14_universal_gap_and_full_cutoff`, `target13_theorem12_base_cases_zero_one`,
+and `target14_theorem14_asymptotic_powerful_gap` from `BKLNWBounds chebyshevTheta`,
+`EMW.EMWPrintedInput` (strictly printed `[OAI26emw]`), and (for Target 10 only)
+`FiniteSweepWitnesses 35 100000000 35 100000`.
 -/
 
 namespace BrocardFactorial
@@ -84,9 +80,9 @@ private lemma universal_gap_for_factorial
 
 /-- **Target 10 (Theorems 1.1, 1.2, 1.4(2)–(4) — Complete End-to-End Reduction):**
 Given `hBKLNW : BKLNWBounds chebyshevTheta` (`[BKLNW21]`),
-`hEMW : EMWExternalInput` (generic external corollary of `[OAI26emw]`, pp. 10–17 & 160–166;
-our paper's specialized `SpectralCoverBounds` are proved inside Lean by Target 11), and
-`hSweep : FiniteSweepWitnesses 35 100000000 35 100000` (Section 7 modular verifier):
+`hEMW : EMW.EMWPrintedInput` (strictly printed `[OAI26emw]` local period rings and placewise
+spectral inequality `(15.6)`; all bridging steps and `SpectralCoverBounds` are proved inside Lean),
+and `hSweep : FiniteSweepWitnesses 35 100000000 35 100000` (Section 4 modular verifier):
 1. **Theorem 1.1 (Brocard's Problem):** `n! + 1 = m²` (`n, m ≥ 1`) iff `(n, m) ∈ {(4,5), (5,11), (7,71)}`;
 2. **Theorem 1.2 (Generalized Factorial Powers `n! ± 1 = m^k`, `n ≥ 1, m ≥ 2, k ≥ 2`):**
    `n! + 1 = m^k` iff `(n, m, k) ∈ {(4,5,2), (5,11,2), (7,71,2)}`, and `n! - 1 ≠ m^k`;
@@ -97,7 +93,7 @@ our paper's specialized `SpectralCoverBounds` are proved inside Lean by Target 1
    `n! + A = m²` (`n ≥ 1, m ≥ 0`) iff `(n, A, m) ∈ smallShiftSolutions` (exact `17` triples). -/
 public theorem target10_brocard_generalized_powers_and_shift_classification
     (hBKLNW : BKLNWBounds chebyshevTheta)
-    (hEMW : EMWExternalInput)
+    (hEMW : EMW.EMWPrintedInput)
     (hSweep : FiniteSweepWitnesses 35 100000000 35 100000) :
     (∀ n m : ℕ, 1 ≤ n → 1 ≤ m →
       (Nat.factorial n + 1 = m ^ 2 ↔
@@ -279,10 +275,10 @@ public theorem target10_brocard_generalized_powers_and_shift_classification
       exact ⟨herd.1, herd.2.1⟩
   exact ⟨hBrocard, hGenPow, hGapErdos, hShiftAll⟩
 
-/-- **Target 12 (Theorem 1.4(1) / Prop. 6.1 & Full Theorem 1.4(2) — Reduction without Finite Sweep):**
-Given `hBKLNW : BKLNWBounds chebyshevTheta` (`[BKLNW21]`) and `hEMW : EMWExternalInput`
-(generic corollary of `[OAI26emw]`):
-1. **Theorem 1.4(1) / Proposition 6.1 (Universal Gap Inequality, Eq. 6.1 / 1.8):**
+/-- **Target 12 (Theorem 1.4(1) / Prop. 3.2 & Full Theorem 1.4(2) — Reduction without Finite Sweep):**
+Given `hBKLNW : BKLNWBounds chebyshevTheta` (`[BKLNW21]`) and `hEMW : EMW.EMWPrintedInput`
+(strictly printed `[OAI26emw]`):
+1. **Theorem 1.4(1) / Proposition 3.2 (Universal Gap Inequality, Eq. 3.3 / 1.11):**
    For every integer `X ≥ 2` with `log X ≥ 600` and every nonzero `A : ℤ` with `X + A > 0`,
    `(QStar - 1/6) log X - T_X - 20 ≤ log |A| + QStar log P(X + A)`;
 2. **Theorem 1.4(2) Full Power-Scale Gap Chain (Eq. 1.9):**
@@ -293,7 +289,7 @@ Given `hBKLNW : BKLNWBounds chebyshevTheta` (`[BKLNW21]`) and `hEMW : EMWExterna
    then `(n : ℝ) < max 10^8 (1000 log |A|)`. -/
 public theorem target12_theorem14_universal_gap_and_full_cutoff
     (hBKLNW : BKLNWBounds chebyshevTheta)
-    (hEMW : EMWExternalInput) :
+    (hEMW : EMW.EMWPrintedInput) :
     (∀ (X : ℕ) (A : ℤ), 2 ≤ X → 600 ≤ Real.log (X : ℝ) → A ≠ 0 → 0 < (X : ℤ) + A →
       (QStar - 1 / 6) * Real.log (X : ℝ) - tameLoss X - 20 ≤
         Real.log (|A| : ℝ) + QStar * Real.log (simplePrimeProd (Int.toNat ((X : ℤ) + A)) : ℝ)) ∧
@@ -340,5 +336,100 @@ public theorem target12_theorem14_universal_gap_and_full_cutoff
       (fun hn => (hT5.1 n (by omega)).2)
       (fun hn hpos => universal_gap_for_factorial hSpec hn hAne hpos)
       hpow
+
+/-- **Target 13 (Theorem 1.2 base-case addendum for `m ∈ {0, 1}` — Unconditional):**
+For every `n ≥ 1`, `m ∈ {0, 1}`, and `k ≥ 2`, `n! + 1 ≠ m^k`, and `n! - 1 = m^k` holds
+if and only if `(n, m) = (1, 0)` (`1! - 1 = 0^k`) or `(n, m) = (2, 1)` (`2! - 1 = 1^k`). -/
+public theorem target13_theorem12_base_cases_zero_one :
+    ∀ (n m k : ℕ), 1 ≤ n → m ≤ 1 → 2 ≤ k →
+      Nat.factorial n + 1 ≠ m ^ k ∧
+      ((Nat.factorial n : ℤ) - 1 = (m : ℤ) ^ k ↔ (n = 1 ∧ m = 0) ∨ (n = 2 ∧ m = 1)) := by
+  intro n m k hn hm hk
+  have hfac_ge1 : 1 ≤ Nat.factorial n := Nat.factorial_pos n
+  have hmk_le1 : m ^ k ≤ 1 := by
+    interval_cases m
+    · rw [zero_pow (by omega)]; decide
+    · rw [one_pow]
+  constructor
+  · omega
+  · constructor
+    · intro heq
+      interval_cases m
+      · rw [Nat.cast_zero, zero_pow (by omega)] at heq
+        have hf1 : Nat.factorial n = 1 := by omega
+        have hn1 : n = 1 := by
+          by_contra hne
+          have h2 : 2 ≤ n := by omega
+          have := Nat.factorial_le h2
+          have h2v : Nat.factorial 2 = 2 := by decide
+          omega
+        exact Or.inl ⟨hn1, rfl⟩
+      · rw [Nat.cast_one, one_pow] at heq
+        have hf2 : Nat.factorial n = 2 := by omega
+        have hn2 : n = 2 := by
+          by_contra hne
+          rcases (show n = 1 ∨ 3 ≤ n by omega) with rfl | h3
+          · norm_num [Nat.factorial] at hf2
+          · have := Nat.factorial_le h3
+            have h3v : Nat.factorial 3 = 6 := by decide
+            omega
+        exact Or.inr ⟨hn2, rfl⟩
+    · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+      · simp [Nat.factorial, zero_pow (by omega : k ≠ 0)]
+      · simp [Nat.factorial]
+
+/-- **Target 14 (Theorem 1.4(2) asymptotic exponent — Reduction without Finite Sweep):**
+Given `hBKLNW : BKLNWBounds chebyshevTheta` and `hEMW : EMW.EMWPrintedInput`, as `n → ∞`,
+every powerful integer `M` lies at distance at least `(n!)^{5/6 - √(5/8) - o(1)}` from `n!`. -/
+public theorem target14_theorem14_asymptotic_powerful_gap
+    (hBKLNW : BKLNWBounds chebyshevTheta)
+    (hEMW : EMW.EMWPrintedInput) :
+    ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → ∀ M : ℕ, IsPowerful M →
+      (Nat.factorial n : ℝ) ^ (5 / 6 - Real.sqrt (5 / 8) - ε) ≤
+        |((M : ℤ) - (Nat.factorial n : ℤ) : ℝ)| := by
+  have hT1 := target1_spectral_constants_and_simple_primes
+  have hT2 := target2_telescoping_legendre_and_factorial_log
+  have hT5 := target5_thm13_and_prop51_explicit_cutoffs hBKLNW hEMW
+  have hT12 := target12_theorem14_universal_gap_and_full_cutoff hBKLNW hEMW
+  intro ε hε
+  refine ⟨max 100000000 (Nat.ceil (Real.exp (1 + 1 / ε)) + 1), ?_⟩
+  intro n hn M hM
+  have hn1e8 : 100000000 ≤ n := le_trans (le_max_left _ _) hn
+  have hn_exp : Real.exp (1 + 1 / ε) < (n : ℝ) := by
+    have h1 : Nat.ceil (Real.exp (1 + 1 / ε)) + 1 ≤ n := le_trans (le_max_right _ _) hn
+    have h2 : Real.exp (1 + 1 / ε) ≤ (Nat.ceil (Real.exp (1 + 1 / ε)) : ℝ) :=
+      Nat.le_ceil _
+    have h3 : (Nat.ceil (Real.exp (1 + 1 / ε)) : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast h1
+    linarith
+  have hlogn : 1 + 1 / ε < Real.log (n : ℝ) := by
+    have := Real.log_lt_log (Real.exp_pos _) hn_exp
+    rwa [Real.log_exp] at this
+  have hT : tameLoss (Nat.factorial n) < 0.7416 * (n : ℝ) := hT5.2.1 n (by omega)
+  have hH : (n : ℝ) * (Real.log (n : ℝ) - 1) < Real.log (Nat.factorial n : ℝ) :=
+    hT2.2.1 n (by omega)
+  have hn_r : (100000000 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn1e8
+  have hT20 : tameLoss (Nat.factorial n) + 20 < (n : ℝ) := by linarith
+  have hεH : (n : ℝ) < ε * Real.log (Nat.factorial n : ℝ) := by
+    have h1 : 1 / ε < Real.log (n : ℝ) - 1 := by linarith
+    have h2 : (n : ℝ) * (1 / ε) < (n : ℝ) * (Real.log (n : ℝ) - 1) :=
+      mul_lt_mul_of_pos_left h1 (by linarith)
+    have h3 : (n : ℝ) * (1 / ε) < Real.log (Nat.factorial n : ℝ) := h2.trans hH
+    have h4 := mul_lt_mul_of_pos_left h3 hε
+    have h5 : ε * ((n : ℝ) * (1 / ε)) = (n : ℝ) := by field_simp [hε.ne']
+    linarith
+  have hfac_pos : (0 : ℝ) < (Nat.factorial n : ℝ) := by exact_mod_cast Nat.factorial_pos n
+  have hexp_le : (Nat.factorial n : ℝ) ^ (-ε) ≤ Real.exp (-tameLoss (Nat.factorial n) - 20) := by
+    rw [Real.rpow_def_of_pos hfac_pos]
+    apply Real.exp_le_exp.mpr
+    linarith
+  have hQ_eq : QStar - 1 / 6 = 5 / 6 - Real.sqrt (5 / 8) := by
+    rw [hT1.2.1.1]; ring
+  have hchain := (hT12.2.1 n M hn1e8 hM).2
+  have hrpow_split :
+      (Nat.factorial n : ℝ) ^ (5 / 6 - Real.sqrt (5 / 8) - ε) =
+      (Nat.factorial n : ℝ) ^ (QStar - 1 / 6) * (Nat.factorial n : ℝ) ^ (-ε) := by
+    rw [← Real.rpow_add hfac_pos, hQ_eq, sub_eq_add_neg]
+  rw [hrpow_split]
+  exact (mul_le_mul_of_nonneg_left hexp_le (Real.rpow_nonneg hfac_pos.le _)).trans hchain
 
 end BrocardFactorial

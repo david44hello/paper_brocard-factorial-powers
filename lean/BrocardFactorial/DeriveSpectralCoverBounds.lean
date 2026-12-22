@@ -11,7 +11,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 module
 
 public import BrocardFactorial.Core
-public import BrocardFactorial.EMWExternal
+public import BrocardFactorial.EMW.Defs
+import BrocardFactorial.EMWExternal
+import BrocardFactorial.EMW.Assembly
 import BrocardFactorial.CoverFieldTower
 import BrocardFactorial.LocalJetAndDefects
 import BrocardFactorial.LocalStability
@@ -20,15 +22,11 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic
 
 /-!
-# Target 11 — Derivation of `SpectralCoverBounds` from Generic External `EMWExternalInput`
+# Target 11 — Derivation of `SpectralCoverBounds` from Strictly Printed `[OAI26emw]` Input
 
-Proves `target11_derive_spectral_cover_bounds` (all three clauses of `SpectralCoverBounds`:
-Eqs. 4.4, 5.3, and combined 6.6 + 6.8) from:
-- `EMWExternalInput` (generic corollary of `[OAI26emw]`, pp. 10–17 & 160–166),
-- `BrocardFactorial.CoverFieldTower` (`exists_cover_galois_field`),
-- `BrocardFactorial.LocalJetAndDefects` (`cover_local_data`, `cover_loss_le`,
-  `factorial_local_weights`, `contact_le_log`, `contact_lower`), and
-- unconditional targets (`target1`, `target7`).
+Proves `target11_derive_spectral_cover_bounds` (all three clauses of `SpectralCoverBounds`)
+from `EMW.EMWPrintedInput` via `EMW.emwExternalInput_of_printed_emw`, `CoverFieldTower`,
+`LocalJetAndDefects`, and unconditional targets (`target1`, `target7`).
 -/
 
 namespace BrocardFactorial
@@ -760,17 +758,16 @@ private lemma spectral_clause_3 (hEMW : EMWExternalInput) :
     have hWnn := contactSum_nonneg N
     nlinarith
 
-/-! ### Target 11 — Derivation of `SpectralCoverBounds` from Generic External `EMWExternalInput` -/
+/-! ### Target 11 — Derivation of `SpectralCoverBounds` from Strictly Printed `[OAI26emw]` Input -/
 
-/-- **Target 11 (Sections 2–6, Props. 4.2, 5.1, 6.1 spectral step — Reduction from `[OAI26emw]`):**
+/-- **Target 11 (Sections 2–3, Props. 2.4, 3.1, 3.2 spectral step — Reduction from `[OAI26emw]`):**
 Derives all three clauses of `SpectralCoverBounds (fun M => Real.log (simplePrimeProd M : ℝ)) tameLoss`
-(Eqs. 4.4, 5.3, and combined 6.6 + 6.8) from the generic external `[OAI26emw]` spectral corollary
-`EMWExternalInput` via `CoverFieldTower` (`exists_cover_galois_field`), `LocalJetAndDefects`
-(`cover_local_data`, `cover_loss_le`, `factorial_local_weights`, `contact_le_log`, `contact_lower`),
-and unconditional targets (`target1`, `target7`). -/
+inside Lean from `EMW.EMWPrintedInput` via `EMW.emwExternalInput_of_printed_emw`, `CoverFieldTower`,
+`LocalJetAndDefects`, and unconditional targets (`target1`, `target7`). -/
 public theorem target11_derive_spectral_cover_bounds
-    (hEMW : EMWExternalInput) :
+    (hEMW : EMW.EMWPrintedInput) :
     SpectralCoverBounds (fun M => Real.log (simplePrimeProd M : ℝ)) tameLoss :=
-  ⟨spectral_clause_1 hEMW, spectral_clause_2 hEMW, spectral_clause_3 hEMW⟩
+  let hExt := EMW.emwExternalInput_of_printed_emw hEMW
+  ⟨spectral_clause_1 hExt, spectral_clause_2 hExt, spectral_clause_3 hExt⟩
 
 end BrocardFactorial

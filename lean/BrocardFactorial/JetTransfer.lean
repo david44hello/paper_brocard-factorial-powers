@@ -18,9 +18,11 @@ import Mathlib.Tactic
 # Transfer through the flag coordinate
 
 This proves the first-order transfer rules used from [OAI26emw, Lemma 15.12]
-from integral ring and lift data. The existence of the local period rings,
-compatible algebraic lifts and brackets is still external. The variable K
-is the unramified compositum containing the twelfth roots of unity.
+from abstract ring, subfield, and lift data (`JetRing`, `ContainsDirections`,
+and `LocalLifts`). The variable `K` is any subfield of `ℂ_[p]` satisfying the
+displayed containment, algebraicity, and scalar-lift laws; its intended external
+realization in `[OAI26emw, §§15.2, 15.4]` is the unramified compositum
+containing the twelfth roots of unity.
 -/
 
 @[expose] public section

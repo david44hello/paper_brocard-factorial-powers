@@ -13,7 +13,9 @@
     "BrocardFactorial.target9_power_scale_gap_and_log_cutoff",
     "BrocardFactorial.target10_brocard_generalized_powers_and_shift_classification",
     "BrocardFactorial.target11_derive_spectral_cover_bounds",
-    "BrocardFactorial.target12_theorem14_universal_gap_and_full_cutoff"
+    "BrocardFactorial.target12_theorem14_universal_gap_and_full_cutoff",
+    "BrocardFactorial.target13_theorem12_base_cases_zero_one",
+    "BrocardFactorial.target14_theorem14_asymptotic_powerful_gap"
   ],
   "definition_names": [],
   "permitted_axioms": [
