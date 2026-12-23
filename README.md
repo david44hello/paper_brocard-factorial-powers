@@ -1,9 +1,9 @@
 # Brocard's (1876) Problem Solved: Only Three Solutions Exist
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Paper Edition:** `v5` (First version: December 15, 2026 UTC; `v5`: December 22, 2026 UTC)  
+**Paper Edition:** `v6` (First version: December 15, 2026 UTC; `v6`: December 23, 2026 UTC)  
 **Master Record:** [mathpreprints.org/CYVNV.KFLXK](https://mathpreprints.org/CYVNV.KFLXK)  
-**Preprint:** [Zenodo (`v5`): 10.5281/zenodo.25522554](https://doi.org/10.5281/zenodo.25522554) · [Zenodo (`v4`): 10.5281/zenodo.25455362](https://doi.org/10.5281/zenodo.25455362) · [Zenodo (`v3`): 10.5281/zenodo.25434338](https://doi.org/10.5281/zenodo.25434338) · [Zenodo (`v1`): 10.5281/zenodo.25238881](https://doi.org/10.5281/zenodo.25238881) · [Zenodo (latest version): 10.5281/zenodo.25238880](https://doi.org/10.5281/zenodo.25238880) · [Hexagon: 2612.02373](https://hexagonmath.org/2612.02373)  
+**Preprint:** [Zenodo (`v6`): 10.5281/zenodo.25547727](https://doi.org/10.5281/zenodo.25547727) · [Zenodo (`v5`): 10.5281/zenodo.25522554](https://doi.org/10.5281/zenodo.25522554) · [Zenodo (`v4`): 10.5281/zenodo.25455362](https://doi.org/10.5281/zenodo.25455362) · [Zenodo (`v3`): 10.5281/zenodo.25434338](https://doi.org/10.5281/zenodo.25434338) · [Zenodo (`v1`): 10.5281/zenodo.25238881](https://doi.org/10.5281/zenodo.25238881) · [Zenodo (latest version): 10.5281/zenodo.25238880](https://doi.org/10.5281/zenodo.25238880) · [Hexagon: 2612.02373](https://hexagonmath.org/2612.02373)  
 **Historical Links (earlier `v1.11` / `v4` Lean edition):** [Palomar Registry (`v1`): PALOMAR-2026-12-19-000329](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000329&version=1) · [Archived `v1.11` Lean tree](https://github.com/david44hello/paper_brocard-factorial-powers/tree/v1.11/lean)  
 **Current Lean 4 Formalization (this revision):** `lean/` (`33` modules under `lean/BrocardFactorial/`, including `8` in `EMW/`, covering `14` statement-locked headline targets)
 
@@ -13,12 +13,12 @@ We solve Brocard's 1876 problem, posed independently by Ramanujan in 1913: the o
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_brocard-factorial-powers/tree/v5/lean (checked with lake comparator using nanoda 0.4.32). 9 of 14 checked statements (Targets 1-4, 6-9, and 13, including Theorem 1.3(1), the m in {0, 1} base cases of Theorem 1.2, Proposition 2.2, the local defect and stability bounds, witness soundness, and 1 <= n <= 34) are proved unconditionally, and 5 (Targets 5, 10, 11, 12, and 14) are proved from two cited external results (Broadbent-Kadiri-Lumley-Ng-Wilk 2021, Corollary 2.1 and Table 15, and the prime-indexed commutative rings, subfield and lift data, and placewise spectral height inequality (15.6) of OpenAI, unpublished December 14, 2026 preprint, not peer-reviewed) plus one computer search of our own (Target 10 only), all passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Proposition 2.4, Proposition 3.1, Proposition 3.2, Theorem 1.3(2)-(3), and Theorem 1.4(1)-(2) (including the asymptotic exponent 5/6 - sqrt(5/8) - eps, Targets 5, 11, 12, and 14), as well as Theorem 1.4(3) (Target 8 combined with Target 11, assembled sweep-free inside Target 10), are proved from those two cited results only. Theorem 1.1, Theorem 1.2 (m >= 2), and Theorem 1.4(4) (Target 10 only) are proved from those two cited results together with the Section 4 modular prime-witness computer search on 35 <= n <= 10^8 (twenty shifts) and 35 <= n <= 10^5 (sixteen odd primes), not checked by Lean and archived as a transcript in checks/.
+Lean 4 source: https://github.com/david44hello/paper_brocard-factorial-powers/tree/v6/lean (checked with lake comparator using nanoda 0.4.32). 9 of 14 checked statements (Targets 1-4, 6-9, and 13, including Theorem 1.3(1), the m in {0, 1} base cases of Theorem 1.2, Proposition 2.2, the local defect and stability bounds, witness soundness, and 1 <= n <= 34) are proved unconditionally, and 5 (Targets 5, 10, 11, 12, and 14) are proved from two cited external results (Broadbent-Kadiri-Lumley-Ng-Wilk 2021, Corollary 2.1 and Table 15, and the prime-indexed commutative rings, subfield and lift data, and placewise spectral height inequality (15.6) of OpenAI, unpublished December 14, 2026 preprint, not peer-reviewed) plus one computer search of our own (Target 10 only), all passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Proposition 2.4, Proposition 3.1, Proposition 3.2, Theorem 1.3(2)-(3), and Theorem 1.4(1)-(2) (including the asymptotic exponent 5/6 - sqrt(5/8) - eps, Targets 5, 11, 12, and 14), as well as Theorem 1.4(3) (Target 8 combined with Target 11, assembled sweep-free inside Target 10), are proved from those two cited results only. Theorem 1.1, Theorem 1.2 (m >= 2), and Theorem 1.4(4) (Target 10 only) are proved from those two cited results together with the Section 4 modular prime-witness computer search on 35 <= n <= 10^8 (twenty shifts) and 35 <= n <= 10^5 (sixteen odd primes), not checked by Lean and archived as a transcript in checks/.
 
 ## Preprint & Verification Files
 
-- `paper/brocard_problem_solved_v5.pdf` — Preprint manuscript (`v5`, 20 pages; MD5 `3fb554a10d863da4f4aee29a0a11e0c8`). The initial `v1` release remains preserved at historical tag [`v1.11`](https://github.com/david44hello/paper_brocard-factorial-powers/tree/v1.11).
-- `paper/brocard_problem_solved_v5.tex` — Complete standalone LaTeX source for `v5` (MD5 `78c21ec2d370896c69d27cfe6349529e`).
+- `paper/brocard_problem_solved_v6.pdf` — Preprint manuscript (`v6`, 20 pages; MD5 `787b3e76e356c4b9c0d6ab76ab1c0f01`). The initial `v1` release remains preserved at historical tag [`v1.11`](https://github.com/david44hello/paper_brocard-factorial-powers/tree/v1.11).
+- `paper/brocard_problem_solved_v6.tex` — Complete standalone LaTeX source for `v6` (MD5 `f258a4d6d87794c75db44e3dd23ecd54`).
 - `checks/brocard_cert_167_output.txt` — Recorded zero-survivor verification transcript (`35 ≤ n ≤ 10^8` for all twenty shifts `1 ≤ |A| ≤ 10`, and `35 ≤ n ≤ 10^5` for `16` odd primes `3 ≤ ℓ ≤ 59`, zero survivors; the historical C verifier remains archived at prior tags `v1.11`–`v4`).
 - `lean/`, `comparator/`, `notes/` — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`, `module` mode) formalization (`33` modules under `lean/BrocardFactorial/`) and Lake Comparator challenge (`14` statement-locked headline targets + `3` consistency witnesses).
 - `CITATION.cff` — Citation metadata (CFF 1.2.0).
@@ -30,11 +30,11 @@ Lean 4 source: https://github.com/david44hello/paper_brocard-factorial-powers/tr
 
 All **14 statement-locked headline targets**, the `8`-module `EMW/` spectral bridge, supporting Galois/local-jet modules (`33` modules total under `lean/BrocardFactorial/`), and **3 `Core.lean` consistency witnesses** compile in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`, `module` mode) with zero errors and no custom Lean axioms.
 
-*(Numbering note: the Paper Anchor column below uses the exact section, theorem, proposition, lemma, and equation numbering of `paper/brocard_problem_solved_v5.pdf` (unchanged from `v4`). See `notes/PAPER_ANCHORS.md` for the full crosswalk to earlier research-draft labels.)*
+*(Numbering note: the Paper Anchor column below uses the exact section, theorem, proposition, lemma, and equation numbering of `paper/brocard_problem_solved_v6.pdf` (unchanged from `v4`). See `notes/PAPER_ANCHORS.md` for the full crosswalk to earlier research-draft labels.)*
 
 ### Overview of Targets (14 / 14)
 
-| # | Theorem | Paper Anchor (`v5`) | Scope Class | Summary |
+| # | Theorem | Paper Anchor (`v6`) | Scope Class | Summary |
 |---:|---|---|---|---|
 | 1 | `target1_spectral_constants_and_simple_primes` | §1 (1.2), Thm. 1.3(2), Lem. A.2 (A.6), Prop. 3.1 (A.9), Prop. 3.2, Cor. 3.3 | Unconditional | `IsPowerful ↔ 1 ≤ M ∧ simplePrimeProd M = 1`, exact closed forms `Q* = 1 - √(5/8) > 40/191`, `Q₃ = (4√(8/9) - 2)/7`, `Q₃ - 1/6 > 43/500`, and logarithmic constant bounds |
 | 2 | `target2_telescoping_legendre_and_factorial_log` | Thm. 1.3(1) (1.8), Lem. 2.5 (2.13), (2.15), Lem. 2.3, App. A, §3.1, Cor. 3.3 | Unconditional | Exact telescoping Legendre bound `T(n) ≤ (11/12) θ(n) - (1/12) ∑_{r=2}^{12} θ(n/r)`, `n(log n - 1) < log(n!)`, harmonic sum `58301/27720`, `v₂(n!) ≥ 30, v₃(n!) ≥ 18` (`n ≥ 100`), `n ≤ 2 v₂(n!)` (`n ≥ 8`), `T_{a^n} = 0` (`a ≥ 2, n ≥ 12`) |
@@ -90,7 +90,7 @@ sha256sum -c SHA256SUMS && grep -q "Total higher-power survivors (n in \[35, 10\
 
 ## Rights and Licensing
 
-- **Preprint manuscript (`paper/brocard_problem_solved_v5.pdf`, `paper/brocard_problem_solved_v5.tex`):** All rights reserved. Copyright (c) 2026 Dave Goel.
+- **Preprint manuscript (`paper/brocard_problem_solved_v6.pdf`, `paper/brocard_problem_solved_v5.tex`):** All rights reserved. Copyright (c) 2026 Dave Goel.
 - **Lean 4 formalization, Comparator files, notes, and verification transcript (`lean/`, `comparator/`, `notes/`, `checks/`):** Copyright (C) Dave Goel 2026–present. Licensed under the Apache License, Version 2.0. See [lean/LICENSE](lean/LICENSE).
 
 <!-- TIMESTAMP_PROOFS_START -->
