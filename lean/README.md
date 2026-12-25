@@ -16,7 +16,19 @@ Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_brocard-
 <!-- Copyright (C) Dave Goel 2026–present. Licensed under the Apache License 2.0; see LICENSE. -->
 # Brocard's Problem and Generalized Factorial Powers (Lean 4.35.0)
 
-Standalone Lean `v4.35.0` / Mathlib `v4.35.0` formalization—with a zero-custom-definition pure-Mathlib compared statement (`RegistryChallenge.lean`)—of all four main theorems and analytic reductions of *Brocard's (1876) Problem Solved: Only Three Solutions Exist* ([Concept DOI `10.5281/zenodo.25238880`](https://doi.org/10.5281/zenodo.25238880), public `v4`).
+Standalone Lean `v4.35.0` / Mathlib `v4.35.0` formalization—with a zero-custom-definition pure-Mathlib compared statement (`RegistryChallenge.lean`)—of all four main theorems and analytic reductions of *Brocard's (1876) Problem Solved: Only Three Solutions Exist* ([Concept DOI `10.5281/zenodo.25238880`](https://doi.org/10.5281/zenodo.25238880), public `v6`; numbering unchanged from `v4`).
+
+Theorem numbers as in version 6 of the paper.
+
+## Scope, Cited External Results, and Computer Check
+
+- **Unconditional in Lean (no external inputs):** Pillar 1 (`9` of `14` component targets: `Targets 1–4`, `6–9`, `13`, covering Theorem 1.3(1), Theorem 1.2 `m ∈ {0, 1}` base cases, Proposition 2.2(2) frame identity, local jet-defect vanishing and stability bounds, witness soundness, and `1 ≤ n ≤ 34`), plus the full `8`-module `EMW/` spectral bridge deriving `EMWExternalInput` and `SpectralCoverBounds` (Pillar 2 / `Target 11`) inside Lean from `EMW.EMWPrintedInput`.
+- **Two cited external results (explicit theorem hypotheses, not custom Lean axioms):**
+  1. **`BKLNWBounds chebyshevTheta`** (`bklnwBounds` in `RegistryChallenge.lean`, `BrocardFactorial/Core.lean`) — explicit Chebyshev bounds of Broadbent, Kadiri, Lumley, Ng, and Wilk (2021), *Math. Comp.*, Corollary 2.1 and Table 15 (`k = 1` at `x > 1` and `x > 5 × 10^6`). Used in Pillars 3 and 4 (`Targets 5, 10, 12, 14`).
+  2. **`EMW.EMWPrintedInput`** (`emwPrintedInput` in `RegistryChallenge.lean`, `BrocardFactorial/EMW/Defs.lean`) — existence of prime-indexed commutative rings, subfields, and lifts at each prime `p` satisfying the displayed algebraic, evaluation, containment, and lift laws together with the placewise spectral height inequality eq. `(15.6)` summed over actual finite places `v : HeightOneSpectrum (𝓞 E)`. Intended external realization: OpenAI, *The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions* (unpublished December 14, 2026 preprint, pinned at `github:openai/math@d8a83e95f2`, not peer-reviewed and not proved in Lean here). Used in Pillars 2, 3, and 4 (`Targets 5, 10, 11, 12, 14`).
+  *(Propositions 2.4, 3.1, 3.2, Theorem 1.3(2)–(3), and Theorem 1.4(1)–(3) — including the asymptotic exponent `5/6 - √(5/8) - ε` and Erdős #936 — are proved from these two cited results only, sweep-free.)*
+- **One external computer check (Pillar 4 / `Target 10` only):**
+  3. **`FiniteSweepWitnesses 35 100000000 35 100000`** (`finiteSweepWitnesses` in `RegistryChallenge.lean`, `BrocardFactorial/Core.lean`) — modular prime-witness existence on `35 ≤ n ≤ 10^8` (all `20` shifts `1 ≤ |A| ≤ 10`) and `35 ≤ n ≤ 10^5` (`16` odd primes `3 ≤ ℓ ≤ 59`, `σ = ±1`). Checked by computer via the Section 4 deterministic C verifier with recorded zero-survivor transcript in `../checks/brocard_cert_167_output.txt` (not checked inside Lean; witness soundness and `1 ≤ n ≤ 34` are proved unconditionally in Lean). Used solely to assemble the end-to-end finite classifications of Theorem 1.1, Theorem 1.2 (`m ≥ 2`), and Theorem 1.4(4).
 
 ## Quick Verification
 
