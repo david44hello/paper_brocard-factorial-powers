@@ -1,6 +1,12 @@
+# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 name = "brocard_factorial"
 version = "0.1.0"
-defaultTargets = ["BrocardFactorial"]
+defaultTargets = ["BrocardFactorial", "RegistrySolution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
 
 [[require]]
 name = "mathlib"
@@ -10,7 +16,8 @@ rev = "v4.35.0"
 [[lean_lib]]
 name = "BrocardFactorial"
 
-[leanOptions]
-autoImplicit = false
-relaxedAutoImplicit = false
-linter.missingDocs = false
+[[lean_lib]]
+name = "RegistryChallenge"
+
+[[lean_lib]]
+name = "RegistrySolution"

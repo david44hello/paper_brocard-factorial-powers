@@ -112,7 +112,7 @@ private lemma weight_sum {N : ℕ} (hN : N ≠ 0) :
   · intro p hp
     exact_mod_cast (Nat.prime_of_mem_primeFactors (mem_filter.mp hp).1).ne_zero
 
-/-- Factorial shifts are prime to 6, so there is no loss of active weight. -/
+/-- Positive integers prime to 6 (such as factorial shifts `n! ± 1` for `n ≥ 3`) suffer no loss of active weight. -/
 theorem contact_exact {N : ℕ} (hN : N ≠ 0) (h2 : ¬2 ∣ N) (h3 : ¬3 ∣ N) :
     contactSum N = powerfulLogWeight N := by
   rw [weight_sum hN]

@@ -35,7 +35,7 @@ norm `‖ι z‖ = M⁻¹` (`M ≥ 4`) at every complex embedding and uniform fi
 `[OAI26emw]` local period rings and placewise eq. `(15.6)`) by `EMW.emwExternalInput_of_printed_emw`
 in `BrocardFactorial/EMW/Assembly.lean`, using `EMW.FieldSetup`, `EMW.GaloisCosets`,
 `EMW.PlacesAndNorms`, `EMW.SplitHeight`, `EMW.ScoreIntegral`, `EMW.WedgeStability`, and
-`JetTransfer.realize_place`. All headline targets take `EMW.EMWPrintedInput` directly. -/
+`JetTransfer.realize_place`. Only Targets 5, 10, 11, 12, and 14 take `EMW.EMWPrintedInput` directly (Targets 1–4, 6–9, and 13 do not). -/
 
 namespace BrocardFactorial
 

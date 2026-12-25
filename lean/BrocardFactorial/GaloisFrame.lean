@@ -22,9 +22,12 @@ import Mathlib.Tactic
 Proves `target6_galois_orbit_frame_and_split_height` unconditionally from Mathlib:
 - Section 2.1 Eq. (2.4): primitive 12th root of unity identities for `ζ₁₂`, unimodularity
   `det P₀ = ζ₁₂⁻¹ - ζ₁₂ = -I`, and complex-conjugation row-swap symmetry;
-- Lemma 2.1(3): pairwise distinctness of all `24` Galois-orbit split ratios at radii `D^{-1/12}`
-  and `D^{1/12}` for `D > 1`;
-- Proposition 2.2(2): exact `2 × 2` Hermitian identity frame matrix `H_fr = I₂`;
+- Lemma 2.1(3): pairwise distinctness of the `24` explicit split ratios at radii `D^{-1/12}`
+  and `D^{1/12}` for `D > 1` (describing the full Galois orbit in the degree-`24` cover);
+- Proposition 2.2(2) frame identity: exact `2 × 2` Hermitian identity frame matrix `H_fr = I₂`
+  (the `ε = 0` spectral inequality Eq. (2.9) is not proved separately; `EMW/Assembly.lean`
+  applies `EMW.EMWPrintedInput` with uniform frame-error bound `ε = 2 / M ≤ 1 / 2` to derive
+  Propositions 2.4, 3.1, and 3.2);
 - Proposition 2.2(1) Eq. (2.7): exact scalar split-height prime-factorization identity.
 -/
 
@@ -328,7 +331,8 @@ private lemma split_height_log_identity (D : ℕ) (hD : 1 ≤ D) :
    `‖ζ₁₂‖ = 1`, `ζ₁₂⁻¹ - ζ₁₂ = -I` (unimodularity `det P₀ = -I`), and complex-conjugation
    row-swap symmetry `star (t + 1) = t⁻¹ (t + 1)` and `star (ζ₁₂ t + ζ₁₂⁻¹) = t⁻¹ (ζ₁₂ t + ζ₁₂⁻¹)`
    for every unit-modulus `t : ℂ`;
-2. Distinctness of all `24` Galois-orbit split ratios `splitRatio24 z` whenever `‖z‖ = D^{-1/12}` (`D > 1`);
+2. Distinctness of the `24` explicit split ratios `splitRatio24 z` whenever `‖z‖ = D^{-1/12}`
+   (`D > 1`), describing the full Galois orbit in the degree-`24` cover;
 3. Exact `2 × 2` Hermitian identity frame matrix `H_fr = I₂` (diagonal sums `= 1`, off-diagonal `= 0`)
    for the `24` split ratios at reciprocal radii `M⁻¹` and `M` (`M > 0`);
 4. Exact split height identity `(1/12) ∑_{p ∣ D} v_p(D) log p + (1/2) log(1 + D^{-1/6}) = (log D)/12 + (1/2) log(1 + D^{-1/6})`

@@ -20,7 +20,9 @@ import Mathlib.Tactic
 /-!
 # Wedge Estimate and Stability Margin (`[OAI26emw, Lemma 15.8]`)
 
-Proves `[OAI26emw, Lemma 15.8]` directly from the number-field product formula:
+Proves `[OAI26emw, Lemma 15.8]` directly from the number-field product formula under primitive
+`ζ₁₂`, uniform complex modulus `‖ι z‖ = M⁻¹ < 1` (`M > 1`), admissible integral flags, contact
+bounds, and finite support:
 - For any line `ℓ ⊂ E²` represented by a nonzero vector `ℓ`, the total active contact weight
   concentrated on `ℓ` satisfies
   `∑_{v ∈ V, α_v ∥ ℓ} localWeight v * c v ≤ splitHeight E ζ z + (1 / 2) * Real.log 2`;

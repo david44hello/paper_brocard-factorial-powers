@@ -21,8 +21,9 @@ Proves `target7_local_defect_and_stability_margin` unconditionally from Mathlib:
 - Lemma 3.1 Eqs. (3.1), (3.6): local jet-defect cases `Δ_p(r) = 0` for `(p > 3, r ≥ 12)`,
   `(p = 2, r ≥ 30)`, `(p = 3, r ≥ 18)`, and `Δ_p(r) = 1 - r/12` for `(p > 3, 1 ≤ r ≤ 11)`;
 - Proposition 6.1 Step 3: wild-prime combined inactive bound `(5/2) log 2 + (3/2) log 3 < 4`;
-- Lemma 3.2 Eq. (3.7): stability margins `ρ > RStar / 2` and `ρ > RThree / 2` for `H ≥ 363`,
-  `D ≥ 1`, `W ≥ H / 2`;
+- Lemma 3.2 Eq. (3.7): numerical stability-margin lower bounds exceeding `RStar / 2` and
+  `RThree / 2` for `H ≥ 363`, `D ≥ 1`, `W ≥ H / 2` (used with `EMW/WedgeStability.lean` for
+  line concentration);
 - Propositions 4.2 and 5.1 (Eqs. 4.5, 5.3): archimedean constant ceilings `< 4`.
 -/
 
@@ -213,7 +214,8 @@ private lemma archimedean_ceilings :
 1. Local jet-defect cases (Lemma 3.1): `Δ_p(r) = 0` for `(p > 3, r ≥ 12)`, `(p = 2, r ≥ 30)`,
    `(p = 3, r ≥ 18)`, and `Δ_p(r) = 1 - r/12` for `(p > 3, 1 ≤ r ≤ 11)`;
 2. Wild-prime combined inactive bound `(5/2) log 2 + (3/2) log 3 < 4` (Prop. 6.1 Step 3);
-3. Stability margin `ρ > RStar / 2` and `ρ > RThree / 2` for `H ≥ 363`, `D ≥ 1`, `W ≥ H/2` (Lemma 3.2);
+3. Numerical stability-margin lower bounds exceeding `RStar / 2` and `RThree / 2` for `H ≥ 363`,
+   `D ≥ 1`, `W ≥ H/2` (used with `EMW/WedgeStability.lean` for Lemma 3.2);
 4. Archimedean constant ceilings `< 4` for Prop. 4.2 (Eq. 4.5) and Prop. 5.1 (Eq. 5.3). -/
 public theorem target7_local_defect_and_stability_margin :
     ((∀ p r : ℕ, Nat.Prime p → 3 < p → 12 ≤ r → localDefect p r = 0) ∧

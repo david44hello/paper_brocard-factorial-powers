@@ -52,11 +52,11 @@ open IsDedekindDomain
 
 /-! ### 1. Subfields `F = ℚ(ζ + ζ⁻¹)` and `K = ℚ(ζ)` -/
 
-/-- The quadratic subfield `F = ℚ(ζ + ζ⁻¹) ⊆ E` (isomorphic to `ℚ(√3)`). -/
+/-- The subfield `F = ℚ(ζ + ζ⁻¹) ⊆ E` (quadratic and isomorphic to `ℚ(√3)` when `ζ` is a primitive `12`-th root of unity, as in `EMW/FieldSetup.lean`). -/
 def subF (E : Type) [Field E] [CharZero E] (ζ : E) : IntermediateField ℚ E :=
   IntermediateField.adjoin ℚ {ζ + ζ⁻¹}
 
-/-- The cyclotomic subfield `K = ℚ(ζ) ⊆ E` (isomorphic to `ℚ(ζ₁₂)`). -/
+/-- The subfield `K = ℚ(ζ) ⊆ E` (cyclotomic and isomorphic to `ℚ(ζ₁₂)` when `ζ` is a primitive `12`-th root of unity, as in `EMW/FieldSetup.lean`). -/
 def subK (E : Type) [Field E] [CharZero E] (ζ : E) : IntermediateField ℚ E :=
   IntermediateField.adjoin ℚ {ζ}
 

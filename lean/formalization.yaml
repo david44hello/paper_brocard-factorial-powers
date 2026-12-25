@@ -1,0 +1,295 @@
+version: v0.4
+project:
+  name: Brocard's problem, generalized factorial powers n! +/- 1 = m^k, quantitative simple prime factors of n! +/- 1 and a^n +/- 1, and power-scale gaps around factorials
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the BrocardFactorial proof library (33 pure-Mathlib modules, including 8
+    under EMW/). Lean proves all four main theorems and analytic reductions of
+    Brocard's (1876) Problem Solved: Only Three Solutions Exist (v4, Concept
+    DOI 10.5281/zenodo.25238880):
+    (1) unconditional spectral constants Q* = 1 - sqrt(5/8) > 40/191 and
+    Q_3 = (4 sqrt(8/9) - 2)/7, telescoping Legendre bound
+    T(n) <= (11/12) theta(n) - (1/12) sum_{r=2}^{12} theta(n/r) (Theorem 1.3(1)),
+    n(log n - 1) < log(n!) (n >= 2), wild valuations v_2(n!) >= 30 and
+    v_3(n!) >= 18 (n >= 100), 2-adic odd-prime exponent bound ell <= 43
+    (8 <= n < 10^5), exact kernel classification of 1 <= n <= 34 across all 20
+    shifts 1 <= |A| <= 10 (17 triples) and all n! +/- 1 = m^k (m, k >= 2)
+    (Proposition 4.1(1)), unconditional base-case classification for
+    m in {0, 1} and k >= 2 (completing Theorem 1.2 for all m >= 0), modular
+    square and Fermat odd-power witness soundness with quadratic-residue
+    cardinality (p + 1)/2, injectivity of the 24 explicit split ratios (full
+    Galois orbit in the degree-24 cover), exact Hermitian identity frame
+    H_fr = I_2 (Proposition 2.2(2) frame identity), local jet-defect
+    vanishing (Lemma 2.3), and numerical stability-margin lower bounds
+    exceeding R*/2 and R_3/2 for H >= 363, D >= 1, W >= H/2 (used with
+    EMW/WedgeStability.lean for Lemma A.1);
+    (2) in-Lean proof of the spectral bridge from emwPrintedInput — quadratic
+    subfield setup F = Q(zeta + zeta^{-1}) with |discr F| = 12, Galois-coset
+    rank-2 and Hermitian frame off-diagonal bound <= 2/M (specialized to
+    <= 1/2 under M >= 4 in EMW/Assembly.lean), finite places
+    HeightOneSpectrum (O_E) with sum_{v|p} n_v = 1 and logarithmic product
+    formula, unimodularity of P_0 and exact split-height evaluation, exact
+    score integrals ([OAI26emw, Lemma 15.10]), wedge stability ([OAI26emw,
+    Lemma 15.8]), and JetTransfer realization — deriving the prime-indexed
+    interface EMWExternalInput and all three specialized twelfth-root cover
+    inequalities (Propositions 2.4, 3.1, 3.2) inside Lean from emwPrintedInput;
+    (3) sweep-free analytic theorems given only explicit Chebyshev bounds
+    ([BKLNW21]) and emwPrintedInput: T(n) < 0.7416 n (n >= 6.1e7), explicit
+    one-sign lower bounds on log P(n! +/- 1) for n >= 100 and positivity for
+    n >= 9.3e7, powerful cutoff n < 9.3e7 and 3-full cutoff n < 10^5
+    (Theorem 1.3(2)-(3), Proposition 3.1), universal gap inequality (1.11)/(3.3)
+    for X >= 2 with log X >= 600 (Theorem 1.4(1), Proposition 3.2), full
+    explicit power-scale gap chain
+    (n!)^{1/10000} < (n!)^{Q*-1/6} exp(-T(n)-20) <= |M - n!| for every
+    n >= 10^8 and positive powerful integer M, asymptotic gap exponent
+    |M - n!| >= (n!)^{5/6 - sqrt(5/8) - eps} for all eps > 0 and eventually
+    all n, uniform logarithmic cutoff n < max(10^8, 1000 log |A|) for every
+    nonzero shift A such that |n! + A| is powerful or n! + A = m^k for integers
+    m >= 0 and k >= 2 (Theorem 1.4(2)), and Erdos #936 bound
+    0 < (49/240) n log a - 191/2 <= log P(a^n +/- 1) and non-powerfulness of
+    a^n +/- 1 for integers a >= 2 and n >= 1000, for both signs (Theorem 1.4(3),
+    Corollary 3.3); and
+    (4) end-to-end resolution adding the Section 4 finite modular computer
+    check finiteSweepWitnesses on 35 <= n <= 10^8 (all 20 shifts
+    1 <= |A| <= 10) and 35 <= n <= 10^5 (16 odd primes 3 <= ell <= 59,
+    checked by computer via the deterministic C verifier in the public preprint
+    release): Theorem 1.1 (Brocard's problem n! + 1 = m^2 iff
+    (n, m) in {(4,5), (5,11), (7,71)}), Theorem 1.2 (complete classification
+    of n! +/- 1 = m^k for all m >= 0, k >= 2, combining Pillar 1 and Pillar 4),
+    and Theorem 1.4(4) (exact 17 triples for all 20 shifts 1 <= |A| <= 10).
+    Every analytic and algebraic deduction of the paper is proved in Lean from
+    two cited external results stated as explicit inline hypotheses — [BKLNW21]
+    Chebyshev bounds and emwPrintedInput (existence of prime-indexed commutative
+    rings, subfields, and lifts satisfying the displayed laws together with the
+    placewise spectral inequality eq. (15.6) for those same data; intended
+    external realization: [OAI26emw], unpublished and not peer-reviewed) —
+    together with (for Pillar 4 only) the Section 4 finite modular computer
+    check on [35, 10^8] and [35, 10^5] (finiteSweepWitnesses; Pillar 4's
+    classifications are proved given that check).
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT]
+  msc2020: [11D61, 11D41, 11N25, 11J86]
+sources:
+- title: "Brocard's (1876) Problem Solved: Only Three Solutions Exist"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25238880
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25238880
+  relationship: formalizes
+  note: >-
+    Public v4 preprint (Zenodo v4 DOI 10.5281/zenodo.25455362; Hexagon
+    https://hexagonmath.org/2612.02373), Theorems 1.1-1.4 (including m in {0, 1}
+    base cases of Theorem 1.2 for n >= 1 and asymptotic exponent of Theorem 1.4(2)),
+    Proposition 2.2(2) frame identity, Propositions 2.4, 3.1, 3.2, 4.1,
+    Corollary 3.3, and Lemmas 2.3, 2.5, A.1, A.2 in the compared theorem (with
+    Lemma 2.1 and Proposition 2.2(1) Eq. (2.8) proved in the supporting
+    development; EMW/Assembly applies emwPrintedInput with uniform frame-error
+    bound eps = 2/M <= 1/2 rather than proving Eq. (2.9) at eps = 0 separately).
+- title: "Sharper bounds for the Chebyshev function θ(x)"
+  authors: [Samuel Broadbent, Habiba Kadiri, Allysa Lumley, Nathan Ng, Kirsten Wilk]
+  id: 10.1090/mcom/3643
+  type: paper
+  location: https://doi.org/10.1090/mcom/3643
+  relationship: other
+  note: >-
+    Published hypothesis bklnwBounds (Corollary 2.1 and Table 15, k = 1 at
+    x > 1 and x > 5e6), used in Pillars 3 and 4 (targets 5, 10, 12, 14) on
+    chebyshevTheta.
+- title: "The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions"
+  authors: [OpenAI]
+  id: "github:openai/math@d8a83e95f2"
+  type: paper
+  location: https://github.com/openai/math/tree/d8a83e95f2
+  relationship: other
+  note: >-
+    Unpublished preprint (December 14, 2026; cited as [OAI26emw]; pinned at
+    https://github.com/openai/math/tree/d8a83e95f2; not peer-reviewed and not
+    proved or independently verified in Lean here). Enters via the explicit
+    inline hypothesis emwPrintedInput (corresponding to
+    BrocardFactorial.EMW.EMWPrintedInput, used in Pillars 2, 3, and 4 /
+    targets 5, 10, 11, 12, 14), which states: (a) existence of prime-indexed
+    commutative rings, subfields, and lifts at each prime p satisfying the
+    displayed algebraic, evaluation, containment, and lift laws (with a multiplicative
+    ultrametric seminorm G normalized by G(xi) = p^{-g_0(p)}); and (b) the
+    placewise spectral height inequality summed over actual finite places
+    v : HeightOneSpectrum (O_E) for those same local data at frequency
+    intervals (b, Theta) in {(sqrt(3), -0.962), (b*, -0.9752)}. The intended
+    external realization is the canonical local period-ring and
+    unramified-compositum construction of [OAI26emw, Lemma 2.7, Definition 2.8,
+    Section 15.4] together with [OAI26emw, Theorem 3.5, Definition 3.6,
+    Lemma 15.9, eq. (15.6)]. All prime-indexed reduction, subfield
+    discriminant, Galois-coset rank/frame bound, finite-place product formula,
+    split-height evaluation, Lemma 15.8 wedge stability, Lemma 15.10 score
+    integrals, and Lemma 15.12 JetTransfer steps are proved inside Lean in
+    BrocardFactorial/EMW/ and BrocardFactorial/JetTransfer.lean.
+- title: "On the Brocard–Ramanujan Diophantine Equation n! + 1 = m2"
+  authors: [Bruce C. Berndt, William F. Galway]
+  id: 10.1023/a:1009873805276
+  type: paper
+  location: https://doi.org/10.1023/a:1009873805276
+  relationship: background
+  note: Earlier computational verification of Brocard's equation through n <= 10^9.
+- title: "The Diophantine Equation n! + 1 = m^2"
+  authors: [Marius Overholt]
+  id: 10.1112/blms/25.2.104
+  type: paper
+  location: https://doi.org/10.1112/blms/25.2.104
+  relationship: background
+  note: Conditional finiteness of Brocard's problem under a weak form of Szpiro's conjecture.
+- title: "The next to last case of a factorial diophantine equation"
+  authors: [Richard M. Pollack, Harold N. Shapiro]
+  id: 10.1002/cpa.3160260303
+  type: paper
+  location: https://doi.org/10.1002/cpa.3160260303
+  relationship: background
+  note: Earlier resolution of the fourth-power factorial equation n! + 1 = m^4.
+- title: "Unsolved Problems in Number Theory"
+  authors: [Richard K. Guy]
+  id: 10.1007/978-0-387-26677-0
+  type: paper
+  location: https://doi.org/10.1007/978-0-387-26677-0
+  relationship: background
+  note: "Reference compendium listing Brocard's problem (Problem D25) and Erdos Problem #936 (Problem B16)."
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Brocard's problem, generalized factorial powers n! +/- 1 = m^k, quantitative simple prime factors of n! +/- 1 and a^n +/- 1, and power-scale gaps around factorials
+  abstract: >-
+    Lean proves all four main theorems of Brocard's (1876) Problem Solved: Only
+    Three Solutions Exist (v4) with zero custom definitions and zero custom
+    axioms from two cited external results ([BKLNW21] and emwPrintedInput,
+    whose intended external realization is [OAI26emw]) plus (for Pillar 4 only)
+    the Section 4 finite modular computer check: unconditional spectral
+    constants, telescoping Legendre bounds, Galois identity frame H_fr = I_2,
+    local jet defects, modular witness soundness, exact kernel classification
+    of 1 <= n <= 34, and Theorem 1.2 base cases m in {0, 1}; complete in-Lean
+    proof of the spectral bridge from emwPrintedInput to EMWExternalInput and
+    all three specialized twelfth-root cover bounds; sweep-free analytic
+    cutoffs (n < 9.3e7 powerful, n < 10^5 3-full), universal gap inequality,
+    explicit power-scale gap chain and asymptotic exponent
+    5/6 - sqrt(5/8) - o(1), uniform logarithmic cutoff for |n! + A| powerful
+    or n! + A = m^k (integers m >= 0, k >= 2), and Erdos #936 bound for
+    a^n +/- 1 (integers a >= 2, n >= 1000, both signs) given [BKLNW21] and
+    emwPrintedInput; and end-to-end resolution of Brocard's problem,
+    n! +/- 1 = m^k, and all 20 shifted-square equations 1 <= |A| <= 10 proved
+    given the Section 4 finite modular prime-witness computer check on
+    [35, 10^8] and [35, 10^5].
+status:
+  completeness: partial
+  scope: >-
+    BrocardFactorialTarget.brocard_problem_and_factorial_powers_theorems alone
+    is compared. Zero custom definitions, zero custom interface structures, and
+    zero custom axioms appear in RegistryChallenge, which imports only targeted
+    Mathlib modules and contains one intentional comparison placeholder.
+    RegistrySolution imports Mathlib together with the BrocardFactorial library
+    (33 pure-Mathlib modules, including 8 under EMW/), with zero open proofs
+    and zero custom axioms. Two cited external hypotheses appear inline in the
+    compared statement — bklnwBounds ([BKLNW21]) and emwPrintedInput (existence
+    of prime-indexed commutative rings, subfields, and lifts satisfying the
+    displayed laws together with placewise eq. (15.6) for those same data; intended
+    external realization: [OAI26emw], unpublished and not peer-reviewed) —
+    together with (for Pillar 4 only) the Section 4 finite modular computer
+    check finiteSweepWitnesses on [35, 10^8] and [35, 10^5]. The
+    cover-existence/degree and half-interval prime results of Lemma 2.1 and the
+    scalar split-height prime-valuation identity (Proposition 2.2(1), Eq. (2.8))
+    are proved as part of the supporting development in BrocardFactorial
+    (CoverFieldTower, ExplicitCutoffs, and GaloisFrame) rather than stated as
+    separate conjuncts in the compared theorem (and Eq. (2.9) of Proposition
+    2.2(2) at eps = 0 is not proved separately; EMW/Assembly applies
+    emwPrintedInput with uniform frame-error bound eps = 2/M <= 1/2 to prove
+    Propositions 2.4, 3.1, and 3.2).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    The compared statement matches Theorems 1.1, 1.2 (all m >= 0, combining
+    m in {0, 1} for n >= 1 in Pillar 1 with m >= 2 in Pillar 4), 1.3(1)-(3),
+    and 1.4(1)-(4) (including the asymptotic 5/6 - sqrt(5/8) - o(1) exponent of
+    Theorem 1.4(2)), Proposition 2.2(2) frame identity, Propositions 2.4, 3.1,
+    3.2, and 4.1, Corollary 3.3, and Lemmas 2.3, 2.5, A.1, and A.2 of public v4
+    with zero custom definitions. Two cited external results are stated as explicit inline
+    hypotheses rather than proved inside Lean — explicit Chebyshev bounds
+    ([BKLNW21]) and emwPrintedInput (existence of prime-indexed commutative
+    rings, subfields, and lifts satisfying the displayed algebraic, evaluation,
+    containment, and lift laws with multiplicative ultrametric seminorm G
+    together with the placewise spectral inequality eq. (15.6) for those same
+    data; intended external realization: [OAI26emw] Lemma 2.7 / Def. 2.8 /
+    Sec. 15.4 and Theorem 3.5 / Def. 3.6 / Lemma 15.9, unpublished preprint at
+    github.com/openai/math commit d8a83e95f2, not peer-reviewed) — together
+    with (in Pillar 4 only) the Section 4 finite modular prime-witness computer
+    check on 35 <= n <= 10^8 and 35 <= n <= 10^5 (checked by computer via the
+    deterministic C verifier in the public preprint release; Pillar 4's
+    classifications are proved given that check). The cover-existence/degree
+    and half-interval prime results of Lemma 2.1 and the scalar split-height
+    prime-valuation identity (Proposition 2.2(1), Eq. (2.8)) are proved as part
+    of the supporting development in BrocardFactorial (CoverFieldTower,
+    ExplicitCutoffs, and GaloisFrame) rather than stated as separate conjuncts
+    of the compared theorem (and Eq. (2.9) of Proposition 2.2(2) at eps = 0 is
+    not proved separately; EMW/Assembly applies emwPrintedInput with uniform
+    frame-error bound eps = 2/M <= 1/2 to prove Propositions 2.4, 3.1, and 3.2).
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: "The statements were compared with the paper, and the proofs were checked with Lean's kernel and lake comparator."
+alignment:
+  namespace: BrocardFactorialTarget
+  statements:
+  - source: >-
+      (1) Unconditional spectral constants Q*, Q_3, telescoping Legendre bound
+      (Theorem 1.3(1)), factorial log bound, wild valuations (n >= 100),
+      2-adic odd-prime exponent bound ell <= 43 (8 <= n < 10^5), kernel
+      classification of 1 <= n <= 34 across all 20 shifts and n! +/- 1 = m^k
+      (Proposition 4.1(1)), Theorem 1.2 base cases m in {0, 1} (k >= 2),
+      modular witness soundness and QR cardinality (p + 1)/2, 24 explicit
+      split ratios (full Galois orbit in the degree-24 cover) and Hermitian
+      identity frame H_fr = I_2 (Proposition 2.2(2) frame identity), local jet
+      defects (Lemma 2.3), and numerical stability-margin lower bounds
+      exceeding R*/2 and R_3/2 (used with EMW/WedgeStability.lean for Lemma A.1).
+      (2) Complete in-Lean proof of the spectral bridge (EMW/FieldSetup,
+      GaloisCosets, PlacesAndNorms, SplitHeight, ScoreIntegral, WedgeStability,
+      Assembly) and specialized SpectralCoverBounds (Propositions 2.4, 3.1,
+      3.2) from emwPrintedInput (intended external realization: [OAI26emw]).
+      (3) Sweep-free analytic cutoffs (n < 9.3e7 powerful, n < 10^5 3-full,
+      Theorem 1.3(2)-(3), Proposition 3.1), universal gap inequality (Theorem
+      1.4(1), Proposition 3.2), full explicit power-scale gap chain, asymptotic
+      exponent 5/6 - sqrt(5/8) - eps, uniform logarithmic cutoff for |n! + A|
+      powerful or n! + A = m^k (integers m >= 0, k >= 2) (Theorem 1.4(2)), and
+      Erdos #936 bound for a^n +/- 1 (integers a >= 2, n >= 1000, both signs)
+      (Theorem 1.4(3), Corollary 3.3) given [BKLNW21] and emwPrintedInput.
+      (4) End-to-end resolution of Brocard's problem (Theorem 1.1), generalized
+      factorial powers n! +/- 1 = m^k (Theorem 1.2), and all 20 shifted-square
+      equations (Theorem 1.4(4)) given [BKLNW21], emwPrintedInput, and the
+      Section 4 computer check finiteSweepWitnesses on [35, 10^8] and [35, 10^5].
+    lean: BrocardFactorialTarget.brocard_problem_and_factorial_powers_theorems
+    module: RegistryChallenge
+    status: proved

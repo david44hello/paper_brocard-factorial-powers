@@ -65,8 +65,8 @@ def BracketBound (u : ℂ_[p]) (loss : ℝ) : Prop :=
       ∃ a, v ^ n = J.i a ∧ J.G a = ‖x‖) →
     ‖J.θ b‖ ≤ (p : ℝ) ^ loss
 
-/-- Closure properties of a common nonnegative defect bound in
-[OAI26emw, Definition 15.11 and Lemma 15.12]. -/
+/-- Closure properties of a common defect bound `loss` in
+[OAI26emw, Definition 15.11 and Lemma 15.12] (nonnegativity `0 ≤ loss` is imposed separately where needed, e.g. in `JetTransfer.defect_closure` and `EMWLocalData`). -/
 def DefectClosure (K : Subfield ℂ_[p]) (loss : ℝ) (P : ℂ_[p] → Prop) : Prop :=
   (∀ u ∈ K, ‖u‖ ≤ 1 → P u) ∧
   (∀ u, ‖u‖ ≤ 1 → (∃ n : ℕ, 0 < n ∧ ∃ x : ℚ_[p], u ^ n = algebraMap ℚ_[p] ℂ_[p] x) →

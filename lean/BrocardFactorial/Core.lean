@@ -44,8 +44,10 @@ Shared vocabulary for *Brocard's (1876) Problem Solved: Only Three Solutions Exi
     (full Galois field tower, degree `24` for `E_cover D 1 σ` under a simple prime `p > 3`, and
     `Gal(E/F)` frame dichotomy are proved in `CoverFieldTower.lean` and `CoverConjugateFrame.lean`).
   - Target 7 (Sec. 2.1, Lem. 2.3, Lems. A.1–A.2, Prop. 3.1 constants): numerical local jet-defect
-    case analysis (including `p = 2, 3`), wild-prime inactive bound `< 4`, stability margin
-    `ρ > R/2`, and archimedean constant ceilings `< 4` (full `p`-adic Hensel contact, first-order
+    case analysis (including `p = 2, 3`), wild-prime inactive bound `< 4`, numerical
+    stability-margin lower bounds exceeding `R*/2` and `R₃/2` (`H ≥ 363`, `D ≥ 1`, `W ≥ H/2`;
+    giving stability together with the line-concentration bound in `EMW/WedgeStability.lean`), and
+    archimedean constant ceilings `< 4` (full `p`-adic Hensel contact, first-order
     square-zero derivative bounds, explicit `ℤ[√3]` flag bases, and `Lemma 15.12` transfer from
     ring/lift data are proved in `ActiveContact`, `FirstOrder`, `LocalJetAndDefects`,
     `PlacewiseFlags`, `IntegralFlags`, and `JetTransfer`).
@@ -66,7 +68,8 @@ Shared vocabulary for *Brocard's (1876) Problem Solved: Only Three Solutions Exi
 - **Targets 5, 12, and 14** are sweep-free quantitative reductions (Theorems 1.3(2)–(3), 1.4(1)–(2)
   including the asymptotic exponent `5/6 - √(5/8) - ε`, Props. 3.1–3.2) taking only two cited
   external inputs:
-  1. `BKLNWBounds chebyshevTheta` (`[BKLNW21, Cor. 2.1 & Table 15]` at real `x > 1`, `x > 5·10^6`);
+  1. `BKLNWBounds chebyshevTheta` (`[BKLNW21, Cor. 2.1 & Table 15]`: upper bound for `x ≥ 0` and
+     lower bounds for real `x > 1`, `x > 5·10^6`);
   2. `EMW.EMWPrintedInput` (`EMW/Defs.lean`, existence of prime-indexed commutative rings,
      subfields, and lifts satisfying the displayed laws together with the placewise spectral
      height inequality eq. `(15.6)`, whose intended external realization is `[OAI26emw]`
@@ -150,7 +153,8 @@ public def QThree : ℝ :=
 public def zeta12 : ℂ :=
   Complex.exp (Real.pi * Complex.I / 6)
 
-/-- The `24` Galois-orbit split ratios of `[L(z)]`: `ζ₁₂^j z` and `ζ₁₂^j / z̄` (Lemma 2.1(3)). -/
+/-- The `24` explicit split ratios `ζ₁₂^j z` and `ζ₁₂^j / z̄` (describing the full Galois orbit
+of `[L(z)]` in the degree-`24` construction, Lemma 2.1(3)). -/
 public def splitRatio24 (z : ℂ) (i : Fin 24) : ℂ :=
   if i.val < 12 then zeta12 ^ i.val * z else zeta12 ^ (i.val - 12) / star z
 
@@ -192,9 +196,12 @@ public def BKLNWBounds (θ : ℝ → ℝ) : Prop :=
   (∀ x : ℝ, 1 < x → x * (1 - 1.2323 / Real.log x) < θ x) ∧
   (∀ x : ℝ, 5000000 < x → x * (1 - 0.010236 / Real.log x) < θ x)
 
-/-- Specialized post-EMW spectral inequalities (Prop. 2.4 Eq. 2.12, Prop. 3.1 Eq. A.10, and
-combined Prop. 3.2 Eqs. B.5 + B.7) for the cyclic degree-12 cover `z^{12} = -σ U / D` over
-`F = ℚ(√3)`. Parameterized by `(P_log, T_fn)`; proved inside Lean at
+/-- Specialized post-EMW spectral inequalities (Prop. 2.4 Eq. 2.12, the `+4` consequence
+`Q₃ log N ≤ T(n) + H/6 + 4` of Prop. 3.1 Eq. A.10, and combined Prop. 3.2 Eqs. B.5 + B.7) for
+the twelfth-root cover `z^{12} = -σ U / D` (realized via the splitting field `E / F` over
+`F = ℚ(√3)` containing `K = ℚ(ζ₁₂)` in `CoverFieldTower.lean`, with `2 ≤ [E : F] ≤ 24` in
+general and `[E : K] = 12`, `[E : F] = 24` when `U = 1` and `D` has a simple prime divisor
+`p > 3`). Parameterized by `(P_log, T_fn)`; proved inside Lean at
 `(fun M => Real.log (simplePrimeProd M : ℝ), tameLoss)` from `EMW.EMWPrintedInput` via
 `EMW.Assembly` in `target11_derive_spectral_cover_bounds`. -/
 public def SpectralCoverBounds (P_log T_fn : ℕ → ℝ) : Prop :=
